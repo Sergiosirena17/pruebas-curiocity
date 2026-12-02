@@ -1,0 +1,7 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?g ?periodo (COUNT(DISTINCT ?pieza) AS ?n) WHERE {
+  GRAPH ?g { ?pieza a ecrm:E22_Man-Made_Object }
+  ?prod ecrm:P108_has_produced ?pieza ; ecrm:P4_has_time-span ?ts .
+  ?per a ecrm:E4_Period ; ecrm:P4_has_time-span ?ts ; rdfs:label ?periodo
+} GROUP BY ?g ?periodo ORDER BY ?g DESC(?n)

@@ -1,0 +1,5 @@
+SELECT ?clase (COUNT(DISTINCT ?s) AS ?n) WHERE {
+  ?s a ?clase .
+  FILTER(STRSTARTS(STR(?s), "http://curiocity.org/"))
+}
+GROUP BY ?clase

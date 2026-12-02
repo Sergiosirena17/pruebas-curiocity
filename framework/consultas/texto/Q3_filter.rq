@@ -1,0 +1,7 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?pieza WHERE {
+  ?pieza a ecrm:E22_Man-Made_Object .
+  { ?pieza rdfs:label ?t } UNION { ?pieza ecrm:P3_has_note ?t }
+  FILTER(CONTAINS(LCASE(STR(?t)), "{{Q3}}"))
+}

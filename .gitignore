@@ -1,0 +1,9 @@
+datos/sinteticos/
+datos/linea_base_gaia/
+datos/watdiv/
+resultados/*
+!resultados/.gitkeep
+generador/perfil/perfil_anterior.json
+__pycache__/
+*.pyc
+~$*

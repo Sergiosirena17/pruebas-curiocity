@@ -1,0 +1,5 @@
+PREFIX luc:  <http://www.ontotext.com/connectors/lucene#>
+PREFIX inst: <http://www.ontotext.com/connectors/lucene/instance#>
+SELECT DISTINCT ?pieza WHERE {
+  ?b a inst:curiocity_piezas ; luc:query "nota:{{Q2}}" ; luc:entities ?pieza .
+}

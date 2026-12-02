@@ -1,0 +1,8 @@
+PREFIX luc:  <http://www.ontotext.com/connectors/lucene#>
+PREFIX inst: <http://www.ontotext.com/connectors/lucene/instance#>
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?pieza WHERE {
+  ?b a inst:curiocity_piezas ; luc:query "titulo:{{Q7}} OR nota:{{Q7}}" ; luc:entities ?pieza .
+  GRAPH <{{GRAFO}}> { ?pieza a ecrm:E22_Man-Made_Object }
+}

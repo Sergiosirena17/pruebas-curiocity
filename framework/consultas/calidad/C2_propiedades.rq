@@ -1,0 +1,5 @@
+SELECT ?propiedad (COUNT(*) AS ?n) WHERE {
+  ?s ?propiedad ?o .
+  FILTER(STRSTARTS(STR(?s), "http://curiocity.org/"))
+}
+GROUP BY ?propiedad

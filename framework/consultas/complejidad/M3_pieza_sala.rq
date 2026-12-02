@@ -1,0 +1,6 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?pieza ?sala ?superior WHERE {
+  ?pieza a ecrm:E22_Man-Made_Object ; ecrm:P55_has_current_location ?l . ?l rdfs:label ?sala .
+  OPTIONAL { ?l ecrm:P89_falls_within ?superior }
+}

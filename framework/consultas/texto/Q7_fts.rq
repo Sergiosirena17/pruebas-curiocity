@@ -1,0 +1,4 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX onto: <http://www.ontotext.com/>
+SELECT DISTINCT ?pieza WHERE { ?t onto:fts "{{Q7}}" . GRAPH <{{GRAFO}}> { ?pieza a ecrm:E22_Man-Made_Object } { ?pieza rdfs:label ?t } UNION { ?pieza ecrm:P3_has_note ?t } }

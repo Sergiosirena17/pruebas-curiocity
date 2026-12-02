@@ -1,0 +1,6 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX onto: <http://www.ontotext.com/>
+SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { ?t onto:fts "{{Q7}}" . ?x a ecrm:E22_Man-Made_Object ; ?p ?t }

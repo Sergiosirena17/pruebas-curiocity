@@ -1,0 +1,6 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?autor (COUNT(DISTINCT ?pieza) AS ?n) WHERE {
+  ?pieza a ecrm:E22_Man-Made_Object .
+  ?prod ecrm:P108_has_produced ?pieza ; ecrm:P14_carried_out_by ?a . ?a rdfs:label ?autor
+} GROUP BY ?autor ORDER BY DESC(?n) LIMIT 10

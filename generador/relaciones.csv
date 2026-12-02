@@ -1,0 +1,155 @@
+﻿archivo;clase;instancias;peso_raiz;propiedad;direccion;prob_%;cantidad_media;tipo;modo;modo_%;destino;destino_%;en_ontologia;que_pasa
+digital.ttl;ecrm:E55_Type;3;3;ecrm:P_127_has_broader_term;saliente;66.7;1.0;relacion;reutilizar;100.0;ecrm:E55_Type;100.0;NO;"no existe con ese nombre; lo más parecido en la ontología: ecrm:P127_has_broader_term"
+digital.ttl;ecrm:E55_Type;3;3;rdfs:label;saliente;66.7;1.0;literal;valor;100;(2 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;<http://curiocity.org/D2_Digitization_Process>;16;0;ecrm:L1_digitized;saliente;100.0;1.0;relacion;al_padre;100.0;ecrm:E22_Man-Made_Object;100.0;NO;el nombre existe, pero en otro namespace: en la ontología es cit:L1_digitized
+museo_municipal.ttl;<http://curiocity.org/D2_Digitization_Process>;16;0;ecrm:L20_has_created;saliente;100.0;1.0;relacion;nuevo;100.0;<http://curiocity.org/D9_Data_Object>;100.0;NO;el nombre existe, pero en otro namespace: en la ontología es cit:L20_has_created
+museo_municipal.ttl;<http://curiocity.org/D9_Data_Object>;16;0;<http://curiocity.org/T1_has_blue_value>;saliente;100.0;1.0;literal;valor;100;(14 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T1_has_blue_value
+museo_municipal.ttl;<http://curiocity.org/D9_Data_Object>;16;0;<http://curiocity.org/T1_has_green_value>;saliente;100.0;1.0;literal;valor;100;(15 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T1_has_green_value
+museo_municipal.ttl;<http://curiocity.org/D9_Data_Object>;16;0;<http://curiocity.org/T1_has_red_value>;saliente;100.0;1.0;literal;valor;100;(14 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T1_has_red_value
+museo_municipal.ttl;<http://curiocity.org/D9_Data_Object>;16;0;<http://curiocity.org/T2_has_file_name>;saliente;100.0;1.0;literal;valor;100;(16 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T2_has_file_name
+museo_municipal.ttl;<http://curiocity.org/SP10_Declarative_Time-Span>;8;1;<http://curiocity.org/Q14_defines_time>;entrante;87.5;1.0;relacion;nuevo;100.0;time:Interval;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_municipal.ttl;<http://curiocity.org/SP10_Declarative_Time-Span>;8;1;ecrm:P4_has_time-span;entrante;87.5;1.0;relacion;nuevo;100.0;ecrm:E4_Period;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_municipal.ttl;ecrm:E10_Transfer_of_Custody;295;0;ecrm:P28_custody_surrendered_by;saliente;100.0;1.0;relacion;reutilizar;97.0;ecrm:E39_Actor;77.6;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E10_Transfer_of_Custody;295;0;ecrm:P28_custody_surrendered_by;saliente;100.0;1.0;relacion;reutilizar;97.0;ecrm:E21_Person;18.9;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E10_Transfer_of_Custody;295;0;ecrm:P28_custody_surrendered_by;saliente;100.0;1.0;relacion;reutilizar;97.0;ecrm:E74_Group;3.5;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E10_Transfer_of_Custody;295;0;ecrm:P28_custody_surrendered_by;saliente;100.0;1.0;relacion;nuevo;3.0;ecrm:E21_Person;66.7;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E10_Transfer_of_Custody;295;0;ecrm:P28_custody_surrendered_by;saliente;100.0;1.0;relacion;nuevo;3.0;ecrm:E74_Group;33.3;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E10_Transfer_of_Custody;295;0;ecrm:P29_custody_received_by;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E10_Transfer_of_Custody;295;0;ecrm:P30_transferred_custody_of;saliente;100.0;1.0;relacion;al_padre;100.0;ecrm:E22_Man-Made_Object;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E10_Transfer_of_Custody;295;0;ecrm:P3_has_note;saliente;100.0;1.0;literal;valor;100;(5 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E12_Production;295;0;ecrm:P108_has_produced;saliente;100.0;1.0;relacion;al_padre;100.0;ecrm:E22_Man-Made_Object;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E12_Production;295;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;reutilizar;84.4;ecrm:E39_Actor;47.8;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E12_Production;295;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;reutilizar;84.4;ecrm:E21_Person;36.5;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E12_Production;295;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;reutilizar;84.4;ecrm:E74_Group;15.7;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E12_Production;295;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;nuevo;15.6;ecrm:E21_Person;82.6;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E12_Production;295;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;nuevo;15.6;ecrm:E74_Group;17.4;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E12_Production;295;0;ecrm:P4_has_time-span;saliente;100.0;1.0;relacion;reutilizar;97.6;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E12_Production;295;0;ecrm:P4_has_time-span;saliente;100.0;1.0;relacion;nuevo;2.4;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E21_Person;60;16;rdfs:label;saliente;100.0;1.0;literal;valor;100;(60 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P108_has_produced;entrante;100.0;1.0;relacion;nuevo;100.0;ecrm:E12_Production;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P30_transferred_custody_of;entrante;100.0;1.0;relacion;nuevo;100.0;ecrm:E10_Transfer_of_Custody;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P2_has_type;saliente;100.0;1.054;relacion;nuevo;94.9;ecrm:E55_Type;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P2_has_type;saliente;100.0;1.054;relacion;reutilizar;5.1;ecrm:E55_Type;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P3_has_note;saliente;100.0;1.0;literal;valor;100;(289 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P44_has_condition;saliente;100.0;1.0;relacion;nuevo;100.0;ecrm:E3_Condition_State;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P45_consists_of;saliente;100.0;1.0;relacion;reutilizar;83.4;ecrm:E57_Material;99.2;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P45_consists_of;saliente;100.0;1.0;relacion;reutilizar;83.4;ecrm:E74_Group;0.8;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P45_consists_of;saliente;100.0;1.0;relacion;nuevo;16.6;ecrm:E57_Material;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P48_has_preferred_identifier;saliente;100.0;1.0;relacion;nuevo;100.0;ecrm:E42_Identifier;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P50_has_current_keeper;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P50_has_current_owner;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;NO;"no existe con ese nombre; lo más parecido en la ontología: ecrm:P52_has_current_owner"
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P55_has_current_location;saliente;100.0;1.0;relacion;reutilizar;99.3;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:P55_has_current_location;saliente;100.0;1.0;relacion;nuevo;0.7;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;rdfs:label;saliente;100.0;1.0;literal;valor;100;(290 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E22_Man-Made_Object;295;295;ecrm:L1_digitized;entrante;5.4;1.0;relacion;nuevo;100.0;<http://curiocity.org/D2_Digitization_Process>;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_municipal.ttl;ecrm:E3_Condition_State;295;0;ecrm:P44_has_type;saliente;100.0;1.0;relacion;reutilizar;98.6;ecrm:E55_Type;100.0;NO;"no existe con ese nombre; lo más parecido en la ontología: ecrm:P2_has_type"
+museo_municipal.ttl;ecrm:E3_Condition_State;295;0;ecrm:P44_has_type;saliente;100.0;1.0;relacion;nuevo;1.4;ecrm:E55_Type;100.0;NO;"no existe con ese nombre; lo más parecido en la ontología: ecrm:P2_has_type"
+museo_municipal.ttl;ecrm:E42_Identifier;518;1;<http://curiocity.org/P190_has_symbolic_content>;saliente;99.8;1.0;literal;valor;100;(499 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:P190_has_symbolic_content
+museo_municipal.ttl;ecrm:E42_Identifier;518;1;ecrm:P139_has_alternative_form;saliente;57.0;1.0;relacion;nuevo;75.2;ecrm:E42_Identifier;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E42_Identifier;518;1;ecrm:P139_has_alternative_form;saliente;57.0;1.0;relacion;reutilizar;24.8;ecrm:E42_Identifier;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E42_Identifier;518;1;ecrm:P2_has_type;saliente;57.0;1.0;relacion;reutilizar;100.0;ecrm:E55_Type;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E42_Identifier;518;1;rdfs:label;saliente;57.0;1.0;literal;valor;100;(295 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E4_Period;8;1;ecrm:P4_has_time-span;saliente;87.5;1.0;relacion;al_padre;100.0;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E4_Period;8;1;rdfs:label;saliente;87.5;1.0;literal;valor;100;(7 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E53_Place;22;12;rdfs:label;saliente;95.5;1.0;literal;valor;100;(21 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E53_Place;22;12;ecrm:P89_falls_within;saliente;50.0;1.091;relacion;nuevo;66.7;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E53_Place;22;12;ecrm:P89_falls_within;saliente;50.0;1.091;relacion;reutilizar;33.3;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E54_Dimension;295;295;ecrm:P91_has_unit;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E58_Measurement_Unit;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E54_Dimension;295;295;<http://curiocity.org/T3_has_height>;saliente;74.6;1.0;literal;valor;100;(94 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T3_has_height
+museo_municipal.ttl;ecrm:E54_Dimension;295;295;<http://curiocity.org/T4_has_width>;saliente;73.6;1.0;literal;valor;100;(102 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T4_has_width
+museo_municipal.ttl;ecrm:E54_Dimension;295;295;<http://curiocity.org/T5_has_length>;saliente;3.7;1.0;literal;valor;100;(11 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T5_has_length
+museo_municipal.ttl;ecrm:E54_Dimension;295;295;<http://curiocity.org/T7_has_depth>;saliente;0.3;1.0;literal;valor;100;(1 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T7_has_depth
+museo_municipal.ttl;ecrm:E55_Type;309;10;rdfs:label;saliente;99.4;1.0;literal;valor;100;(134 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E57_Material;74;25;rdfs:label;saliente;98.7;1.0;literal;valor;100;(73 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E58_Measurement_Unit;1;1;rdfs:label;saliente;100.0;1.0;literal;valor;100;(1 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;ecrm:E74_Group;23;12;rdfs:label;saliente;100.0;1.0;literal;valor;100;(23 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;time:Instant;14;0;time:in_XSD_g-Year;saliente;100.0;1.0;literal;valor;100;(12 valores distintos);;NO;existe en la ontología, pero su dominio es otra clase (time:Interval)
+museo_municipal.ttl;time:Interval;7;0;<http://curiocity.org/Q14_defines_time>;saliente;100.0;1.0;relacion;al_padre;100.0;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;NO;el nombre existe, pero en otro namespace: en la ontología es cit:Q14_defines_time
+museo_municipal.ttl;time:Interval;7;0;time:hasBeginning;saliente;100.0;1.0;relacion;nuevo;100.0;time:Instant;100.0;sí;bien: la ontología la permite para esta clase
+museo_municipal.ttl;time:Interval;7;0;time:hasEnd;saliente;100.0;1.0;relacion;nuevo;100.0;time:Instant;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;<http://curiocity.org/SP10_Declarative_Time-Span>;6;0;<http://curiocity.org/Q14_defines_time>;entrante;100.0;1.0;relacion;nuevo;100.0;time:Interval;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_recoleta.ttl;<http://curiocity.org/SP10_Declarative_Time-Span>;6;0;ecrm:P4_has_time-span;entrante;100.0;1.0;relacion;nuevo;100.0;ecrm:E4_Period;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_recoleta.ttl;ecrm:E10_Transfer_of_Custody;166;0;ecrm:P28_custody_surrendered_by;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E39_Actor;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E10_Transfer_of_Custody;166;0;ecrm:P29_custody_received_by;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E10_Transfer_of_Custody;166;0;ecrm:P30_transferred_custody_of;saliente;100.0;1.0;relacion;al_padre;100.0;ecrm:E22_Man-Made_Object;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E12_Production;166;0;ecrm:P108_has_produced;saliente;100.0;1.0;relacion;al_padre;100.0;ecrm:E22_Man-Made_Object;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E12_Production;166;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;reutilizar;92.8;ecrm:E74_Group;68.8;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E12_Production;166;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;reutilizar;92.8;ecrm:E39_Actor;31.2;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E12_Production;166;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;nuevo;7.2;ecrm:E21_Person;58.3;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E12_Production;166;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;nuevo;7.2;ecrm:E74_Group;41.7;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E12_Production;166;0;ecrm:P4_has_time-span;saliente;100.0;1.0;relacion;reutilizar;96.4;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E12_Production;166;0;ecrm:P4_has_time-span;saliente;100.0;1.0;relacion;nuevo;3.6;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E21_Person;7;0;rdfs:label;saliente;100.0;1.0;literal;valor;100;(7 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P108_has_produced;entrante;100.0;1.0;relacion;nuevo;100.0;ecrm:E12_Production;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P30_transferred_custody_of;entrante;100.0;1.0;relacion;nuevo;100.0;ecrm:E10_Transfer_of_Custody;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P2_has_type;saliente;100.0;1.0;relacion;nuevo;100.0;ecrm:E55_Type;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P3_has_note;saliente;100.0;1.0;literal;valor;100;(160 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P44_has_condition;saliente;100.0;1.0;relacion;nuevo;100.0;ecrm:E3_Condition_State;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P45_consists_of;saliente;100.0;1.0;relacion;reutilizar;92.8;ecrm:E57_Material;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P45_consists_of;saliente;100.0;1.0;relacion;nuevo;7.2;ecrm:E57_Material;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P48_has_preferred_identifier;saliente;100.0;1.0;relacion;nuevo;100.0;ecrm:E42_Identifier;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P50_has_current_keeper;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P50_has_current_owner;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;NO;"no existe con ese nombre; lo más parecido en la ontología: ecrm:P52_has_current_owner"
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P55_has_current_location;saliente;100.0;1.0;relacion;reutilizar;99.4;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;ecrm:P55_has_current_location;saliente;100.0;1.0;relacion;nuevo;0.6;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E22_Man-Made_Object;166;166;rdfs:label;saliente;100.0;1.0;literal;valor;100;(153 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E3_Condition_State;166;0;ecrm:P44_has_type;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E55_Type;100.0;NO;"no existe con ese nombre; lo más parecido en la ontología: ecrm:P2_has_type"
+museo_recoleta.ttl;ecrm:E42_Identifier;166;0;<http://curiocity.org/P190_has_symbolic_content>;saliente;100.0;1.0;literal;valor;100;(166 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:P190_has_symbolic_content
+museo_recoleta.ttl;ecrm:E42_Identifier;166;0;ecrm:P139_has_alternative_form;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E42_Identifier;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E42_Identifier;166;0;ecrm:P2_has_type;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E55_Type;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E42_Identifier;166;0;rdfs:label;saliente;100.0;1.0;literal;valor;100;(166 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E4_Period;6;0;ecrm:P4_has_time-span;saliente;100.0;1.0;relacion;al_padre;100.0;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E4_Period;6;0;rdfs:label;saliente;100.0;1.0;literal;valor;100;(6 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E53_Place;13;7;rdfs:label;saliente;100.0;1.0;literal;valor;100;(13 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E53_Place;13;7;ecrm:P89_falls_within;saliente;53.8;1.0;relacion;nuevo;71.4;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E53_Place;13;7;ecrm:P89_falls_within;saliente;53.8;1.0;relacion;reutilizar;28.6;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E54_Dimension;166;166;ecrm:P91_has_unit;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E58_Measurement_Unit;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E54_Dimension;166;166;<http://curiocity.org/T4_has_width>;saliente;62.1;1.0;literal;valor;100;(42 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T4_has_width
+museo_recoleta.ttl;ecrm:E54_Dimension;166;166;<http://curiocity.org/T3_has_height>;saliente;61.5;1.0;literal;valor;100;(46 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T3_has_height
+museo_recoleta.ttl;ecrm:E54_Dimension;166;166;<http://curiocity.org/T5_has_length>;saliente;4.2;1.0;literal;valor;100;(7 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T5_has_length
+museo_recoleta.ttl;ecrm:E54_Dimension;166;166;<http://curiocity.org/T7_has_depth>;saliente;0.6;1.0;literal;valor;100;(1 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:T7_has_depth
+museo_recoleta.ttl;ecrm:E55_Type;168;2;rdfs:label;saliente;100.0;1.0;literal;valor;100;(53 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E57_Material;29;17;rdfs:label;saliente;100.0;1.0;literal;valor;100;(29 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;ecrm:E74_Group;15;10;rdfs:label;saliente;100.0;1.0;literal;valor;100;(15 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;time:Instant;12;0;time:in_XSD_g-Year;saliente;100.0;1.0;literal;valor;100;(11 valores distintos);;NO;existe en la ontología, pero su dominio es otra clase (time:Interval)
+museo_recoleta.ttl;time:Interval;6;0;<http://curiocity.org/Q14_defines_time>;saliente;100.0;1.0;relacion;al_padre;100.0;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;NO;el nombre existe, pero en otro namespace: en la ontología es cit:Q14_defines_time
+museo_recoleta.ttl;time:Interval;6;0;time:hasBeginning;saliente;100.0;1.0;relacion;nuevo;100.0;time:Instant;100.0;sí;bien: la ontología la permite para esta clase
+museo_recoleta.ttl;time:Interval;6;0;time:hasEnd;saliente;100.0;1.0;relacion;nuevo;100.0;time:Instant;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E10_Transfer_of_Custody;25;0;ecrm:P28_custody_surrendered_by;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E10_Transfer_of_Custody;25;0;ecrm:P29_custody_received_by;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E10_Transfer_of_Custody;25;0;ecrm:P30_transferred_custody_of;saliente;100.0;1.0;relacion;al_padre;100.0;ecrm:E22_Man-Made_Object;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E12_Production;25;0;ecrm:P108_has_produced;saliente;100.0;1.0;relacion;al_padre;100.0;ecrm:E22_Man-Made_Object;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E12_Production;25;0;ecrm:P14_carried_out_by;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E39_Actor;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E12_Production;25;0;ecrm:P4_has_time-span;saliente;100.0;1.0;relacion;reutilizar;100.0;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P108_has_produced;entrante;100.0;1.0;relacion;nuevo;100.0;ecrm:E12_Production;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P30_transferred_custody_of;entrante;100.0;1.0;relacion;nuevo;100.0;ecrm:E10_Transfer_of_Custody;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P2_has_type;saliente;100.0;1.0;relacion;nuevo;100.0;ecrm:E55_Type;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P3_has_note;saliente;100.0;1.0;literal;valor;100;(25 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P44_has_condition;saliente;100.0;1.0;relacion;nuevo;100.0;ecrm:E3_Condition_State;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P45_consists_of;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E57_Material;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P48_has_preferred_identifier;saliente;100.0;1.0;relacion;nuevo;100.0;ecrm:E42_Identifier;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P50_has_current_keeper;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P50_has_current_owner;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E74_Group;100.0;NO;"no existe con ese nombre; lo más parecido en la ontología: ecrm:P52_has_current_owner"
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;ecrm:P55_has_current_location;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E22_Man-Made_Object;25;25;rdfs:label;saliente;100.0;1.0;literal;valor;100;(25 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E3_Condition_State;25;0;ecrm:P44_has_type;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E55_Type;100.0;NO;"no existe con ese nombre; lo más parecido en la ontología: ecrm:P2_has_type"
+museo_santa_catalina.ttl;ecrm:E42_Identifier;50;0;<http://curiocity.org/P190_has_symbolic_content>;saliente;100.0;1.0;literal;valor;100;(49 valores distintos);;NO;el nombre existe, pero en otro namespace: en la ontología es cit:P190_has_symbolic_content
+museo_santa_catalina.ttl;ecrm:E42_Identifier;50;0;ecrm:P139_has_alternative_form;saliente;50.0;1.0;relacion;nuevo;100.0;ecrm:E42_Identifier;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E42_Identifier;50;0;ecrm:P2_has_type;saliente;50.0;1.0;relacion;reutilizar;100.0;ecrm:E55_Type;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E42_Identifier;50;0;rdfs:label;saliente;50.0;1.0;literal;valor;100;(25 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E53_Place;2;1;rdfs:label;saliente;100.0;1.0;literal;valor;100;(2 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E53_Place;2;1;ecrm:P89_falls_within;saliente;50.0;1.0;relacion;nuevo;100.0;ecrm:E53_Place;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E54_Dimension;25;25;ecrm:P91_has_unit;saliente;100.0;1.0;relacion;reutilizar;100.0;ecrm:E58_Measurement_Unit;100.0;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E55_Type;25;0;rdfs:label;saliente;100.0;1.0;literal;valor;100;(5 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E57_Material;1;1;rdfs:label;saliente;100.0;1.0;literal;valor;100;(1 valores distintos);;sí;bien: la ontología la permite para esta clase
+museo_santa_catalina.ttl;ecrm:E74_Group;2;2;rdfs:label;saliente;100.0;1.0;literal;valor;100;(2 valores distintos);;sí;bien: la ontología la permite para esta clase
+periodos.ttl;<http://curiocity.org/SP10_Declarative_Time-Span>;79;14;ecrm:P4_has_time-span;entrante;82.3;1.0;relacion;nuevo;100.0;ecrm:E4_Period;100.0;;relación entrante: se revisa en la fila de la clase que apunta
+periodos.ttl;ecrm:E4_Period;79;14;ecrm:P4_has_time-span;saliente;100.0;1.0;relacion;al_padre;82.3;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;sí;bien: la ontología la permite para esta clase
+periodos.ttl;ecrm:E4_Period;79;14;ecrm:P4_has_time-span;saliente;100.0;1.0;relacion;reutilizar;17.7;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;sí;bien: la ontología la permite para esta clase
+periodos.ttl;ecrm:E4_Period;79;14;rdfs:label;saliente;100.0;1.0;literal;valor;100;(79 valores distintos);;sí;bien: la ontología la permite para esta clase
+periodos.ttl;time:Instant;158;0;time:in_XSD_g-Year;saliente;94.9;1.0;literal;valor;100;(94 valores distintos);;NO;existe en la ontología, pero su dominio es otra clase (time:Interval)
+periodos.ttl;time:Instant;158;0;time:in_XSD_date;saliente;5.1;1.0;literal;valor;100;(4 valores distintos);;sí;bien: la ontología la permite para esta clase
+periodos.ttl;time:Interval;79;79;<http://curiocity.org/Q14_defines_time>;saliente;100.0;1.0;relacion;nuevo;82.3;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;NO;el nombre existe, pero en otro namespace: en la ontología es cit:Q14_defines_time
+periodos.ttl;time:Interval;79;79;<http://curiocity.org/Q14_defines_time>;saliente;100.0;1.0;relacion;reutilizar;17.7;<http://curiocity.org/SP10_Declarative_Time-Span>;100.0;NO;el nombre existe, pero en otro namespace: en la ontología es cit:Q14_defines_time
+periodos.ttl;time:Interval;79;79;time:hasBeginning;saliente;100.0;1.0;relacion;nuevo;100.0;time:Instant;100.0;sí;bien: la ontología la permite para esta clase
+periodos.ttl;time:Interval;79;79;time:hasEnd;saliente;100.0;1.0;relacion;nuevo;100.0;time:Instant;100.0;sí;bien: la ontología la permite para esta clase

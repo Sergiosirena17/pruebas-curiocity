@@ -1,0 +1,13 @@
+# ============================================================
+#  AJUSTES  (cambiar solo el valor que va después del =)
+# ============================================================
+
+# Qué datos usan las pruebas:
+#   reales      los 5 archivos reales de los museos (datos\reales)
+#   sinteticos  datos generados del tamaño de TRIPLES (datos\sinteticos\<TRIPLES>)
+#   otra cosa   el nombre de una carpeta dentro de datos, por ejemplo linea_base_gaia\100000
+DATOS=sinteticos
+
+# Tamaño de los datos generados, en triples (sin puntos ni comas).
+# Ejemplos: 50000  100000  250000  500000  1000000  2000000
+TRIPLES=1000000

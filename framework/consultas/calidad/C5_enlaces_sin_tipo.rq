@@ -1,0 +1,6 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT (COUNT(*) AS ?n) WHERE {
+  ?s ?p ?o .
+  FILTER(?p != rdf:type && isIRI(?o) && STRSTARTS(STR(?s), "http://curiocity.org/") && STRSTARTS(STR(?o), "http://curiocity.org/"))
+  FILTER NOT EXISTS { ?o a ?t }
+}

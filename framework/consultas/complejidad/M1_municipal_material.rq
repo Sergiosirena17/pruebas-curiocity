@@ -1,0 +1,6 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?pieza ?material WHERE {
+  GRAPH <{{GRAFO}}> { ?pieza a ecrm:E22_Man-Made_Object }
+  ?pieza ecrm:P45_consists_of ?m . ?m rdfs:label ?material
+}

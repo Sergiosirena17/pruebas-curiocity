@@ -1,0 +1,109 @@
+{
+  "graphdb": {
+    "bin": "C:\\graphdb\\graphdb-10.8.10\\bin",
+    "home": "C:\\graphdb\\home-indexacion",
+    "url": "http://localhost:7200",
+    "cache_pequena_mb": 1
+  },
+
+  "datos": {
+    "carpeta": "..\\datos",
+    "ontologia": "ontologia",
+    "instancias": "reales",
+    "prefijo_grafo": "urn:curiocity:"
+  },
+
+  "fases": "preparar,opciones,caliente,cache,frio,rulesets,limpiar,excel",
+  "prefijo_repos": "auto_",
+  "semilla": 2026,
+
+  "repeticiones": { "opciones": 10, "calentamiento": 5, "caliente": 30, "cache": 30, "frio": 30, "cargas_ruleset": 10 },
+  "repeticiones_rapido": { "opciones": 2, "calentamiento": 1, "caliente": 3, "cache": 3, "frio": 2, "cargas_ruleset": 2 },
+
+  "referencia": { "ruleset": "rdfsplus-optimized", "enableContextIndex": "true", "baseURL": "http://curiocity.org/" },
+
+  "texto": {
+    "Q1": "cesto",
+    "Q2": "moneda",
+    "Q3": "cultura nasca",
+    "Q4": "obsidiana",
+    "Q5": "cerámica",
+    "Q6_AUTOR": "nasca",
+    "Q6_MATERIAL": "vegetales",
+    "Q7": "vasija"
+  },
+  "umbrales": { "UMBRAL_ALTURA": "50", "UMBRAL_ANIO": "1500" },
+
+  "variantes_opciones": [
+    { "id": "A01", "grupo": "Ruleset",    "nombre": "empty",                        "cambio": { "ruleset": "empty" } },
+    { "id": "A02", "grupo": "Ruleset",    "nombre": "rdfs",                         "cambio": { "ruleset": "rdfs" } },
+    { "id": "A03", "grupo": "Ruleset",    "nombre": "rdfs-optimized",               "cambio": { "ruleset": "rdfs-optimized" } },
+    { "id": "A05", "grupo": "Ruleset",    "nombre": "rdfsplus-optimized (referencia)", "cambio": { } },
+    { "id": "A06", "grupo": "Ruleset",    "nombre": "owl-horst",                    "cambio": { "ruleset": "owl-horst" } },
+    { "id": "A07", "grupo": "Ruleset",    "nombre": "owl-horst-optimized",          "cambio": { "ruleset": "owl-horst-optimized" } },
+    { "id": "A08", "grupo": "Ruleset",    "nombre": "owl2-ql-optimized",            "cambio": { "ruleset": "owl2-ql-optimized" } },
+    { "id": "A09", "grupo": "Ruleset",    "nombre": "owl2-rl",                      "cambio": { "ruleset": "owl2-rl" } },
+    { "id": "A10", "grupo": "Ruleset",    "nombre": "owl2-rl-optimized",            "cambio": { "ruleset": "owl2-rl-optimized" } },
+    { "id": "A11", "grupo": "Ruleset",    "nombre": "owl-max-optimized",            "cambio": { "ruleset": "owl-max-optimized" } },
+    { "id": "B01", "grupo": "Indices",    "nombre": "sin indice de contexto",       "cambio": { "enableContextIndex": "false" } },
+    { "id": "B02", "grupo": "Indices",    "nombre": "sin lista de predicados",      "cambio": { "enablePredicateList": "false" } },
+    { "id": "B03", "grupo": "Indices",    "nombre": "sin indice de literales",      "cambio": { "enableLiteralIndex": "false" } },
+    { "id": "B04", "grupo": "Indices",    "nombre": "sin cache de etiquetas de idioma", "cambio": { "inMemoryLiteralProperties": "false" } },
+    { "id": "B05", "grupo": "Indices",    "nombre": "con FTS integrado",            "cambio": { "enableFtsIndex": "true" } },
+    { "id": "B06", "grupo": "Indices",    "nombre": "identificador de 40 bits",     "cambio": { "entityIdSize": "40" } },
+    { "id": "B07", "grupo": "Indices",    "nombre": "indice de entidades de 10000", "cambio": { "entityIndexSize": "10000" } },
+    { "id": "C01", "grupo": "Validacion", "nombre": "owl:sameAs activado",          "cambio": { "disableSameAs": "false" } },
+    { "id": "C02", "grupo": "Validacion", "nombre": "verificacion de consistencia", "cambio": { "checkForInconsistencies": "true" } },
+    { "id": "C03", "grupo": "Validacion", "nombre": "consistencia con owl2-rl-optimized", "cambio": { "checkForInconsistencies": "true", "ruleset": "owl2-rl-optimized" } },
+    { "id": "C04", "grupo": "Validacion", "nombre": "validacion SHACL",             "cambio": { "isShacl": "true" } },
+    { "id": "D01", "grupo": "Proteccion", "nombre": "tiempo maximo 1 s",            "cambio": { "queryTimeout": "1", "throwQueryEvaluationExceptionOnTimeout": "true" } },
+    { "id": "D02", "grupo": "Proteccion", "nombre": "limite de 10 resultados",      "cambio": { "queryLimitResults": "10" } },
+    { "id": "D03", "grupo": "Proteccion", "nombre": "solo lectura",                 "cambio": { "readOnly": "true" } }
+  ],
+
+  "variantes_estudio": [
+    { "repo": "ref",           "nombre": "Referencia",                        "cambio": { },                                      "dirigidas": [] },
+    { "repo": "sin_context",   "nombre": "Sin indice de contexto",            "cambio": { "enableContextIndex": "false" },        "dirigidas": ["P07_grafo_municipal"] },
+    { "repo": "sin_predlist",  "nombre": "Sin lista de predicados",           "cambio": { "enablePredicateList": "false" },       "dirigidas": ["P08_predicados_piezas"] },
+    { "repo": "sin_literal",   "nombre": "Sin indice de literales",           "cambio": { "enableLiteralIndex": "false" },        "dirigidas": ["P09_rango_decimal", "P10_rango_anio"] },
+    { "repo": "sin_langcache", "nombre": "Sin cache de etiquetas de idioma",  "cambio": { "inMemoryLiteralProperties": "false" }, "dirigidas": ["P11_idioma_en"] },
+    { "repo": "texto",         "nombre": "Referencia + FTS + conector Lucene", "cambio": { "enableFtsIndex": "true" },            "dirigidas": [] }
+  ],
+
+  "frio": {
+    "texto": ["Q2", "Q6"],
+    "referencia": ["B2_contar_piezas", "M2_piezas_por_material", "A1_top_autores"]
+  },
+
+  "rulesets_carga": ["rdfs-optimized", "rdfsplus-optimized", "owl-horst-optimized", "owl2-rl-optimized"],
+
+  "timeout_consulta_s": 120,
+
+  "escala": {
+    "carpeta": "..\\datos\\watdiv",
+    "grafo": "urn:escala:watdiv",
+    "heap": "12g",
+    "incluir_curiocity": true,
+    "tamanos_millones": [1, 2, 5, 10, 20, 50, 100],
+    "variantes": ["ref", "sin_context", "sin_predlist", "sin_literal", "sin_langcache", "texto"],
+    "todas_las_variantes_hasta_millones": 10,
+    "calentamiento": 3,
+    "reps": 30,
+    "frio_reps": 3,
+    "frio_referencia": ["B2_contar_piezas", "A1_top_autores", "W_S1", "W_C3"],
+    "frio_texto": ["Q2_filter", "Q2_lucene", "Q2_fts"],
+    "timeout_consulta_s": 600,
+    "limite_minutos_carga": 240,
+    "constantes": {
+      "WEBSITE":  "SELECT ?x (COUNT(*) AS ?n) WHERE { ?s <http://db.uwaterloo.ca/~galuc/wsdbm/subscribes> ?x } GROUP BY ?x ORDER BY DESC(?n) LIMIT 1",
+      "CITY":     "SELECT ?x (COUNT(*) AS ?n) WHERE { ?x <http://www.geonames.org/ontology#parentCountry> ?c } GROUP BY ?x ORDER BY ?x LIMIT 1",
+      "TOPIC":    "SELECT ?x (COUNT(*) AS ?n) WHERE { ?s <http://ogp.me/ns#tag> ?x } GROUP BY ?x ORDER BY DESC(?n) LIMIT 1",
+      "RETAILER": "SELECT ?x (COUNT(*) AS ?n) WHERE { ?x <http://purl.org/goodrelations/offers> ?o } GROUP BY ?x ORDER BY DESC(?n) LIMIT 1",
+      "COUNTRY":  "SELECT ?x (COUNT(*) AS ?n) WHERE { ?s <http://schema.org/nationality> ?x } GROUP BY ?x ORDER BY DESC(?n) LIMIT 1",
+      "PRODCAT":  "SELECT ?x (COUNT(*) AS ?n) WHERE { ?s a ?x . ?s <http://schema.org/caption> ?c } GROUP BY ?x ORDER BY DESC(?n) LIMIT 1",
+      "AGEGROUP": "SELECT ?x (COUNT(*) AS ?n) WHERE { ?s <http://xmlns.com/foaf/age> ?x } GROUP BY ?x ORDER BY DESC(?n) LIMIT 1",
+      "SUBGENRE": "SELECT ?x (COUNT(*) AS ?n) WHERE { ?s <http://db.uwaterloo.ca/~galuc/wsdbm/hasGenre> ?x } GROUP BY ?x ORDER BY DESC(?n) LIMIT 1",
+      "USER":     "SELECT ?x (COUNT(*) AS ?n) WHERE { ?x <http://db.uwaterloo.ca/~galuc/wsdbm/likes> ?p } GROUP BY ?x ORDER BY DESC(?n) LIMIT 1"
+    }
+  }
+}

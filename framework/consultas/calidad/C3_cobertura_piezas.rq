@@ -1,0 +1,7 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+SELECT ?propiedad (COUNT(DISTINCT ?pieza) AS ?n) WHERE {
+  { ?pieza a ecrm:E22_Man-Made_Object ; ?p ?o . BIND(STR(?p) AS ?propiedad) }
+  UNION
+  { ?pieza a ecrm:E22_Man-Made_Object . ?x ?p ?pieza . BIND(CONCAT("^", STR(?p)) AS ?propiedad) }
+}
+GROUP BY ?propiedad

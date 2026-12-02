@@ -1,0 +1,8 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?pieza ?titulo ?autor ?material ?lugar WHERE {
+  ?pieza a ecrm:E22_Man-Made_Object ; rdfs:label ?titulo .
+  OPTIONAL { ?prod ecrm:P108_has_produced ?pieza ; ecrm:P14_carried_out_by ?a . ?a rdfs:label ?autor }
+  OPTIONAL { ?pieza ecrm:P45_consists_of ?m . ?m rdfs:label ?material }
+  OPTIONAL { ?pieza ecrm:P55_has_current_location ?l . ?l ecrm:P89_falls_within* ?sup . ?sup rdfs:label ?lugar }
+}

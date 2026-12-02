@@ -1,0 +1,8 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX onto: <http://www.ontotext.com/>
+SELECT DISTINCT ?pieza WHERE {
+  ?al onto:fts "{{Q6_AUTOR}}" . ?ml onto:fts "{{Q6_MATERIAL}}" .
+  ?pieza a ecrm:E22_Man-Made_Object ; ecrm:P45_consists_of ?m . ?m rdfs:label ?ml .
+  ?prod ecrm:P108_has_produced ?pieza ; ecrm:P14_carried_out_by ?a . ?a rdfs:label ?al
+}

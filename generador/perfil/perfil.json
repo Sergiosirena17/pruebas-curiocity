@@ -1,0 +1,2124 @@
+{
+  "descripcion": "Perfil aprendido de los datos. Se puede editar a mano: 'peso' de cada clase raíz, 'prob' y 'cantidad' de cada propiedad, y los 'modos'.",
+  "objetivo_triples": 1000000,
+  "incluir_reales": true,
+  "variacion_numeros": 0.15,
+  "profundidad_max": 6,
+  "prefijos": {
+    "brick": "https://brickschema.org/schema/Brick#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcam": "http://purl.org/dc/dcam/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "org": "http://www.w3.org/ns/org#",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qb": "http://purl.org/linked-data/cube#",
+    "schema": "https://schema.org/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "time": "http://www.w3.org/2006/time#",
+    "vann": "http://purl.org/vocab/vann/",
+    "void": "http://rdfs.org/ns/void#",
+    "wgs": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "xml": "http://www.w3.org/XML/1998/namespace",
+    "ecrm": "http://erlangen-crm.org/170309/"
+  },
+  "fuentes": {
+    "digital.ttl": {
+      "proporcion": 0.0005,
+      "base_uri": "http://curiocity.org/",
+      "clases": {
+        "ecrm:E55_Type": {
+          "peso": 3,
+          "instancias_observadas": 3,
+          "archivo": "digital.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P_127_has_broader_term": {
+              "prob": 0.6667,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            },
+            "rdfs:label": {
+              "prob": 0.6667,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 2,
+              "en_ontologia": true
+            }
+          }
+        }
+      }
+    },
+    "museo_municipal.ttl": {
+      "proporcion": 0.5939,
+      "base_uri": "http://curiocity.org/",
+      "clases": {
+        "<http://curiocity.org/D2_Digitization_Process>": {
+          "peso": 0,
+          "instancias_observadas": 16,
+          "archivo": "digital.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:L1_digitized": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E22_Man-Made_Object": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            },
+            "ecrm:L20_has_created": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "<http://curiocity.org/D9_Data_Object>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            }
+          }
+        },
+        "<http://curiocity.org/D9_Data_Object>": {
+          "peso": 0,
+          "instancias_observadas": 16,
+          "archivo": "digital.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "<http://curiocity.org/T1_has_blue_value>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 14,
+              "en_ontologia": false
+            },
+            "<http://curiocity.org/T1_has_green_value>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 15,
+              "en_ontologia": false
+            },
+            "<http://curiocity.org/T1_has_red_value>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 14,
+              "en_ontologia": false
+            },
+            "<http://curiocity.org/T2_has_file_name>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 16,
+              "en_ontologia": false
+            }
+          }
+        },
+        "<http://curiocity.org/SP10_Declarative_Time-Span>": {
+          "peso": 1,
+          "instancias_observadas": 8,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "^<http://curiocity.org/Q14_defines_time>": {
+              "prob": 0.875,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "time:Interval": 1.0
+                  }
+                }
+              }
+            },
+            "^ecrm:P4_has_time-span": {
+              "prob": 0.875,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E4_Period": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ecrm:E10_Transfer_of_Custody": {
+          "peso": 0,
+          "instancias_observadas": 295,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P28_custody_surrendered_by": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.9695,
+                  "destinos": {
+                    "ecrm:E39_Actor": 0.7762,
+                    "ecrm:E21_Person": 0.1888,
+                    "ecrm:E74_Group": 0.035
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.0305,
+                  "destinos": {
+                    "ecrm:E21_Person": 0.6667,
+                    "ecrm:E74_Group": 0.3333
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P29_custody_received_by": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P30_transferred_custody_of": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E22_Man-Made_Object": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P3_has_note": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 5,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E12_Production": {
+          "peso": 0,
+          "instancias_observadas": 295,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P108_has_produced": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E22_Man-Made_Object": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P14_carried_out_by": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.8441,
+                  "destinos": {
+                    "ecrm:E39_Actor": 0.4779,
+                    "ecrm:E21_Person": 0.3655,
+                    "ecrm:E74_Group": 0.1566
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.1559,
+                  "destinos": {
+                    "ecrm:E21_Person": 0.8261,
+                    "ecrm:E74_Group": 0.1739
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P4_has_time-span": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.9763,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.0237,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E21_Person": {
+          "peso": 16,
+          "instancias_observadas": 60,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 60,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E22_Man-Made_Object": {
+          "peso": 295,
+          "instancias_observadas": 295,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "^ecrm:P108_has_produced": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E12_Production": 1.0
+                  }
+                }
+              }
+            },
+            "^ecrm:P30_transferred_custody_of": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E10_Transfer_of_Custody": 1.0
+                  }
+                }
+              }
+            },
+            "ecrm:P2_has_type": {
+              "prob": 1.0,
+              "cantidad": 1.054,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 0.9486,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                },
+                "reutilizar": {
+                  "prob": 0.0514,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P3_has_note": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 289,
+              "en_ontologia": true
+            },
+            "ecrm:P44_has_condition": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E3_Condition_State": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P45_consists_of": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.8339,
+                  "destinos": {
+                    "ecrm:E57_Material": 0.9919,
+                    "ecrm:E74_Group": 0.0081
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.1661,
+                  "destinos": {
+                    "ecrm:E57_Material": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P48_has_preferred_identifier": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E42_Identifier": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P50_has_current_keeper": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P50_has_current_owner": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            },
+            "ecrm:P55_has_current_location": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.9932,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.0068,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 290,
+              "en_ontologia": true
+            },
+            "^ecrm:L1_digitized": {
+              "prob": 0.0542,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "<http://curiocity.org/D2_Digitization_Process>": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ecrm:E39_Actor": {
+          "peso": 3,
+          "instancias_observadas": 3,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {}
+        },
+        "ecrm:E3_Condition_State": {
+          "peso": 0,
+          "instancias_observadas": 295,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P44_has_type": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.9864,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.0136,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            }
+          }
+        },
+        "ecrm:E42_Identifier": {
+          "peso": 1,
+          "instancias_observadas": 518,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "<http://curiocity.org/P190_has_symbolic_content>": {
+              "prob": 0.9981,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 499,
+              "en_ontologia": false
+            },
+            "ecrm:P139_has_alternative_form": {
+              "prob": 0.5695,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 0.7525,
+                  "destinos": {
+                    "ecrm:E42_Identifier": 1.0
+                  }
+                },
+                "reutilizar": {
+                  "prob": 0.2475,
+                  "destinos": {
+                    "ecrm:E42_Identifier": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P2_has_type": {
+              "prob": 0.5695,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "rdfs:label": {
+              "prob": 0.5695,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 295,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E4_Period": {
+          "peso": 1,
+          "instancias_observadas": 8,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P4_has_time-span": {
+              "prob": 0.875,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "rdfs:label": {
+              "prob": 0.875,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 7,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E53_Place": {
+          "peso": 12,
+          "instancias_observadas": 22,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 0.9545,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 21,
+              "en_ontologia": true
+            },
+            "ecrm:P89_falls_within": {
+              "prob": 0.5,
+              "cantidad": 1.091,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 0.6667,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                },
+                "reutilizar": {
+                  "prob": 0.3333,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E54_Dimension": {
+          "peso": 295,
+          "instancias_observadas": 295,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P91_has_unit": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E58_Measurement_Unit": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "<http://curiocity.org/T3_has_height>": {
+              "prob": 0.7458,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 94,
+              "en_ontologia": false
+            },
+            "<http://curiocity.org/T4_has_width>": {
+              "prob": 0.7356,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 102,
+              "en_ontologia": false
+            },
+            "<http://curiocity.org/T5_has_length>": {
+              "prob": 0.0373,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 11,
+              "en_ontologia": false
+            },
+            "<http://curiocity.org/T7_has_depth>": {
+              "prob": 0.0034,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 1,
+              "en_ontologia": false
+            }
+          }
+        },
+        "ecrm:E55_Type": {
+          "peso": 10,
+          "instancias_observadas": 309,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 0.9935,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 134,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E57_Material": {
+          "peso": 25,
+          "instancias_observadas": 74,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 0.9865,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 73,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E58_Measurement_Unit": {
+          "peso": 1,
+          "instancias_observadas": 1,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 1,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E74_Group": {
+          "peso": 12,
+          "instancias_observadas": 23,
+          "archivo": "museo_municipal.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0,
+            "ecrm:E57_Material": 0.0435
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 23,
+              "en_ontologia": true
+            }
+          }
+        },
+        "time:Instant": {
+          "peso": 0,
+          "instancias_observadas": 14,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "time:in_XSD_g-Year": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 12,
+              "en_ontologia": false
+            }
+          }
+        },
+        "time:Interval": {
+          "peso": 0,
+          "instancias_observadas": 7,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "<http://curiocity.org/Q14_defines_time>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            },
+            "time:hasBeginning": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "time:Instant": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "time:hasEnd": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "time:Instant": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        }
+      }
+    },
+    "museo_recoleta.ttl": {
+      "proporcion": 0.2984,
+      "base_uri": "http://curiocity.org/",
+      "clases": {
+        "<http://curiocity.org/SP10_Declarative_Time-Span>": {
+          "peso": 0,
+          "instancias_observadas": 6,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "^<http://curiocity.org/Q14_defines_time>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "time:Interval": 1.0
+                  }
+                }
+              }
+            },
+            "^ecrm:P4_has_time-span": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E4_Period": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ecrm:E10_Transfer_of_Custody": {
+          "peso": 0,
+          "instancias_observadas": 166,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P28_custody_surrendered_by": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E39_Actor": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P29_custody_received_by": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P30_transferred_custody_of": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E22_Man-Made_Object": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E12_Production": {
+          "peso": 0,
+          "instancias_observadas": 166,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P108_has_produced": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E22_Man-Made_Object": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P14_carried_out_by": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.9277,
+                  "destinos": {
+                    "ecrm:E74_Group": 0.6883,
+                    "ecrm:E39_Actor": 0.3117
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.0723,
+                  "destinos": {
+                    "ecrm:E21_Person": 0.5833,
+                    "ecrm:E74_Group": 0.4167
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P4_has_time-span": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.9639,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.0361,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E21_Person": {
+          "peso": 0,
+          "instancias_observadas": 7,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 7,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E22_Man-Made_Object": {
+          "peso": 166,
+          "instancias_observadas": 166,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "^ecrm:P108_has_produced": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E12_Production": 1.0
+                  }
+                }
+              }
+            },
+            "^ecrm:P30_transferred_custody_of": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E10_Transfer_of_Custody": 1.0
+                  }
+                }
+              }
+            },
+            "ecrm:P2_has_type": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P3_has_note": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 160,
+              "en_ontologia": true
+            },
+            "ecrm:P44_has_condition": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E3_Condition_State": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P45_consists_of": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.9277,
+                  "destinos": {
+                    "ecrm:E57_Material": 1.0
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.0723,
+                  "destinos": {
+                    "ecrm:E57_Material": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P48_has_preferred_identifier": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E42_Identifier": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P50_has_current_keeper": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P50_has_current_owner": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            },
+            "ecrm:P55_has_current_location": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 0.994,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                },
+                "nuevo": {
+                  "prob": 0.006,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 153,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E3_Condition_State": {
+          "peso": 0,
+          "instancias_observadas": 166,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P44_has_type": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            }
+          }
+        },
+        "ecrm:E42_Identifier": {
+          "peso": 0,
+          "instancias_observadas": 166,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "<http://curiocity.org/P190_has_symbolic_content>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 166,
+              "en_ontologia": false
+            },
+            "ecrm:P139_has_alternative_form": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E42_Identifier": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P2_has_type": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 166,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E4_Period": {
+          "peso": 0,
+          "instancias_observadas": 6,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P4_has_time-span": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 6,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E53_Place": {
+          "peso": 7,
+          "instancias_observadas": 13,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 13,
+              "en_ontologia": true
+            },
+            "ecrm:P89_falls_within": {
+              "prob": 0.5385,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 0.7143,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                },
+                "reutilizar": {
+                  "prob": 0.2857,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E54_Dimension": {
+          "peso": 166,
+          "instancias_observadas": 166,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P91_has_unit": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E58_Measurement_Unit": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "<http://curiocity.org/T4_has_width>": {
+              "prob": 0.6205,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 42,
+              "en_ontologia": false
+            },
+            "<http://curiocity.org/T3_has_height>": {
+              "prob": 0.6145,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 46,
+              "en_ontologia": false
+            },
+            "<http://curiocity.org/T5_has_length>": {
+              "prob": 0.0422,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 7,
+              "en_ontologia": false
+            },
+            "<http://curiocity.org/T7_has_depth>": {
+              "prob": 0.006,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 1,
+              "en_ontologia": false
+            }
+          }
+        },
+        "ecrm:E55_Type": {
+          "peso": 2,
+          "instancias_observadas": 168,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 53,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E57_Material": {
+          "peso": 17,
+          "instancias_observadas": 29,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 29,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E74_Group": {
+          "peso": 10,
+          "instancias_observadas": 15,
+          "archivo": "museo_recoleta.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 15,
+              "en_ontologia": true
+            }
+          }
+        },
+        "time:Instant": {
+          "peso": 0,
+          "instancias_observadas": 12,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "time:in_XSD_g-Year": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 11,
+              "en_ontologia": false
+            }
+          }
+        },
+        "time:Interval": {
+          "peso": 0,
+          "instancias_observadas": 6,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "<http://curiocity.org/Q14_defines_time>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            },
+            "time:hasBeginning": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "time:Instant": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "time:hasEnd": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "time:Instant": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        }
+      }
+    },
+    "museo_santa_catalina.ttl": {
+      "proporcion": 0.0455,
+      "base_uri": "http://curiocity.org/",
+      "clases": {
+        "ecrm:E10_Transfer_of_Custody": {
+          "peso": 0,
+          "instancias_observadas": 25,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P28_custody_surrendered_by": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P29_custody_received_by": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P30_transferred_custody_of": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E22_Man-Made_Object": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E12_Production": {
+          "peso": 0,
+          "instancias_observadas": 25,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P108_has_produced": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E22_Man-Made_Object": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P14_carried_out_by": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E39_Actor": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P4_has_time-span": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E22_Man-Made_Object": {
+          "peso": 25,
+          "instancias_observadas": 25,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "^ecrm:P108_has_produced": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E12_Production": 1.0
+                  }
+                }
+              }
+            },
+            "^ecrm:P30_transferred_custody_of": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E10_Transfer_of_Custody": 1.0
+                  }
+                }
+              }
+            },
+            "ecrm:P2_has_type": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P3_has_note": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 25,
+              "en_ontologia": true
+            },
+            "ecrm:P44_has_condition": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E3_Condition_State": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P45_consists_of": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E57_Material": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P48_has_preferred_identifier": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E42_Identifier": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P50_has_current_keeper": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P50_has_current_owner": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E74_Group": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            },
+            "ecrm:P55_has_current_location": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 25,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E3_Condition_State": {
+          "peso": 0,
+          "instancias_observadas": 25,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P44_has_type": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            }
+          }
+        },
+        "ecrm:E42_Identifier": {
+          "peso": 0,
+          "instancias_observadas": 50,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "<http://curiocity.org/P190_has_symbolic_content>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 49,
+              "en_ontologia": false
+            },
+            "ecrm:P139_has_alternative_form": {
+              "prob": 0.5,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E42_Identifier": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "ecrm:P2_has_type": {
+              "prob": 0.5,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E55_Type": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "rdfs:label": {
+              "prob": 0.5,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 25,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E53_Place": {
+          "peso": 1,
+          "instancias_observadas": 2,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 2,
+              "en_ontologia": true
+            },
+            "ecrm:P89_falls_within": {
+              "prob": 0.5,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E53_Place": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E54_Dimension": {
+          "peso": 25,
+          "instancias_observadas": 25,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P91_has_unit": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "reutilizar": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E58_Measurement_Unit": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E55_Type": {
+          "peso": 0,
+          "instancias_observadas": 25,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 5,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E57_Material": {
+          "peso": 1,
+          "instancias_observadas": 1,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 1,
+              "en_ontologia": true
+            }
+          }
+        },
+        "ecrm:E74_Group": {
+          "peso": 2,
+          "instancias_observadas": 2,
+          "archivo": "museo_santa_catalina.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 2,
+              "en_ontologia": true
+            }
+          }
+        }
+      }
+    },
+    "periodos.ttl": {
+      "proporcion": 0.0617,
+      "base_uri": "http://curiocity.org/",
+      "clases": {
+        "<http://curiocity.org/SP10_Declarative_Time-Span>": {
+          "peso": 14,
+          "instancias_observadas": 79,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "^ecrm:P4_has_time-span": {
+              "prob": 0.8228,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "ecrm:E4_Period": 1.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ecrm:E4_Period": {
+          "peso": 14,
+          "instancias_observadas": 79,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "ecrm:P4_has_time-span": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "al_padre": {
+                  "prob": 0.8228,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                },
+                "reutilizar": {
+                  "prob": 0.1772,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "rdfs:label": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 79,
+              "en_ontologia": true
+            }
+          }
+        },
+        "time:Instant": {
+          "peso": 0,
+          "instancias_observadas": 158,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "time:in_XSD_g-Year": {
+              "prob": 0.9494,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 94,
+              "en_ontologia": false
+            },
+            "time:in_XSD_date": {
+              "prob": 0.0506,
+              "cantidad": 1.0,
+              "tipo": "literal",
+              "distintos": 4,
+              "en_ontologia": true
+            }
+          }
+        },
+        "time:Interval": {
+          "peso": 79,
+          "instancias_observadas": 79,
+          "archivo": "periodos.ttl",
+          "tipos_extra": {
+            "owl:NamedIndividual": 1.0
+          },
+          "propiedades": {
+            "<http://curiocity.org/Q14_defines_time>": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 0.8228,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                },
+                "reutilizar": {
+                  "prob": 0.1772,
+                  "destinos": {
+                    "<http://curiocity.org/SP10_Declarative_Time-Span>": 1.0
+                  }
+                }
+              },
+              "en_ontologia": false
+            },
+            "time:hasBeginning": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "time:Instant": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            },
+            "time:hasEnd": {
+              "prob": 1.0,
+              "cantidad": 1.0,
+              "tipo": "relacion",
+              "modos": {
+                "nuevo": {
+                  "prob": 1.0,
+                  "destinos": {
+                    "time:Instant": 1.0
+                  }
+                }
+              },
+              "en_ontologia": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

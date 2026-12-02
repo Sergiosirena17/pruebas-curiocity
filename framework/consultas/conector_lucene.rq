@@ -1,0 +1,16 @@
+PREFIX luc:  <http://www.ontotext.com/connectors/lucene#>
+PREFIX inst: <http://www.ontotext.com/connectors/lucene/instance#>
+INSERT DATA {
+  inst:curiocity_piezas luc:createConnector '''
+{
+  "types": ["http://erlangen-crm.org/170309/E22_Man-Made_Object"],
+  "fields": [
+    { "fieldName": "titulo",   "propertyChain": ["http://www.w3.org/2000/01/rdf-schema#label"] },
+    { "fieldName": "nota",     "propertyChain": ["http://erlangen-crm.org/170309/P3_has_note"] },
+    { "fieldName": "autor",    "propertyChain": ["^http://erlangen-crm.org/170309/P108_has_produced", "http://erlangen-crm.org/170309/P14_carried_out_by", "http://www.w3.org/2000/01/rdf-schema#label"] },
+    { "fieldName": "material", "propertyChain": ["http://erlangen-crm.org/170309/P45_consists_of", "http://www.w3.org/2000/01/rdf-schema#label"] }
+  ],
+  "analyzer": "org.apache.lucene.analysis.es.SpanishAnalyzer"
+}
+''' .
+}

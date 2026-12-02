@@ -1,0 +1,5 @@
+PREFIX ecrm: <http://erlangen-crm.org/170309/>
+SELECT (COUNT(?pieza) AS ?piezas) (AVG(?k) AS ?n) WHERE {
+  SELECT ?pieza (COUNT(DISTINCT ?p) AS ?k) WHERE { ?pieza a ecrm:E22_Man-Made_Object ; ?p ?o . }
+  GROUP BY ?pieza
+}
