@@ -66,6 +66,17 @@ prep = num(leer("preparacion.csv"), ["crear_ms", "carga_ms", "explicitas_wb", "d
                                       "conector_lucene_ms", "conector_lucene_mb"])
 ver = leer("verificacion.csv")
 opr = num(leer("opciones_repos.csv"), ["crear_ms", "carga_ms", "explicitas_wb", "deducidas_wb", "total_wb", "explicitas", "total", "disco_mb", "insertar_ms", "borrar_ms"])
+PARTES = {"tripletas_mb": "Tripletas PSO y POS (MB)", "contexto_mb": "Índice de contexto (MB)", "lista_predicados_mb": "Lista de predicados (MB)",
+          "literales_mb": "Índice de literales y FTS (MB)", "fts_mb": "FTS (MB)", "conector_lucene_mb": "Conector Lucene (MB)",
+          "diccionario_mb": "Diccionario de entidades (MB)", "historial_mb": "Historial (MB)", "otros_mb": "Otros (MB)"}
+esp = num(leer("espacio.csv"), ["explicitas_wb", "total_wb", "disco_mb", "disco_sin_asentar_mb"] + list(PARTES))
+if not esp.empty and not prep.empty and "repo" in esp.columns:
+    _e = esp.drop_duplicates("repo", keep="last").set_index("repo")
+    prep["disco_mb"] = prep["repo"].map(_e["disco_mb"]).fillna(prep["disco_mb"])
+    if "conector_lucene_mb" in _e.columns:
+        prep["conector_lucene_mb"] = np.where(prep["repo"] == PRE + "texto", prep["repo"].map(_e["conector_lucene_mb"]), prep["conector_lucene_mb"])
+if not opr.empty and "disco_asentado" not in opr.columns:
+    opr["disco_mb"] = np.nan
 opc = num(leer("crudo/opciones.csv"), ["rep", "ms", "paginas", "miss", "codigo"])
 cal = leer("crudo/caliente.csv")
 cac = leer("crudo/cache.csv")
@@ -782,7 +793,7 @@ def barras(ws, info, cat, vals, ancla, titulo, eje, ancho_=17, alto=8, horizonta
 wbd = Workbook()
 DETALLE = {"Repos_estudio", "Opciones_detalle", "Opciones_consultas", "Indices_todas", "Texto_pares", "Complejidad_pares", "Calidad_detalle",
            "Normalidad", "Descriptivas", "Pruebas", "Estabilidad"}
-ORDEN = ["Resumen", "Calidad_datos", "Indices", "Texto", "Frio_vs_caliente", "Cache_paginas", "Complejidad", "Opciones", "Rulesets", "Escala", "Graficos", "Dataset", "Metodologia"]
+ORDEN = ["Resumen", "Calidad_datos", "Indices", "Texto", "Frio_vs_caliente", "Cache_paginas", "Complejidad", "Opciones", "Rulesets", "Espacio", "Escala", "Graficos", "Dataset", "Metodologia"]
 
 
 def hoja(nombre):
@@ -1054,6 +1065,31 @@ if not pcx.empty:
           encabezado(wcp, "Complejidad: comparación por pares", "Mann-Whitney por pares con corrección de Holm."), "Comparación por pares")
     ancho(wcp, maximo=40)
 ancho(ws, maximo=40)
+
+if not esp.empty and "tamano_m" not in esp.columns:
+    ws = hoja("Espacio")
+    f = encabezado(ws, "Espacio en disco", "Medido después de que GraphDB asienta el repositorio en disco (reinicio del repositorio).")
+    e = esp.copy()
+    e["variante"] = e["variante"].astype(str)
+    cols_e = ["variante", "explicitas_wb", "total_wb", "disco_mb"] + [k for k in PARTES if k in e.columns and e[k].fillna(0).sum() > 0]
+    t = e[cols_e].rename(columns=dict(PARTES, variante="Variante", explicitas_wb="Explícitas (WB)", total_wb="Total (WB)", disco_mb="Disco (MB)"))
+    i1 = tabla(ws, t, f, "Espacio por repositorio y estructura")
+    r = e.set_index("repo")
+    filas_c = []
+    if PRE + "ref" in r.index:
+        d0 = float(r.loc[PRE + "ref", "disco_mb"])
+        for v in VEST:
+            rid = PRE + v["repo"]
+            if v["repo"].startswith("sin_") and rid in r.index:
+                d = d0 - float(r.loc[rid, "disco_mb"])
+                filas_c.append({"Estructura": v["nombre"].replace("Sin ", "").capitalize(), "MB": round(d, 2), "% del repositorio": round(d / d0 * 100, 2)})
+        if PRE + "texto" in r.index:
+            t_ = r.loc[PRE + "texto"]
+            fts = float(t_.get("literales_mb", 0)) - float(r.loc[PRE + "ref"].get("literales_mb", 0))
+            for n_, d in (("FTS integrado", fts), ("Conector Lucene", float(t_.get("conector_lucene_mb", 0)))):
+                filas_c.append({"Estructura": n_, "MB": round(d, 2), "% del repositorio": round(d / d0 * 100, 2)})
+    tabla(ws, pd.DataFrame(filas_c), i1["sig"], "Costo de cada estructura", nota="Diferencia entre el repositorio de referencia y el mismo sin esa estructura.")
+    ancho(ws)
 
 ws = hoja("Rulesets")
 f = encabezado(ws, "Costo de carga por ruleset", f"La carga completa repetida varias veces por ruleset, en orden aleatorio. Referencia: {RULE_REF}.")

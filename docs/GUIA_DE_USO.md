@@ -104,6 +104,7 @@ En `otros\`:
 | Archivo | Qué hace |
 |---|---|
 | `CONTINUAR_CORRIDA_CORTADA.bat` | Retoma la última corrida si se cortó (apagón, reinicio). `AJUSTES.txt` tiene que estar igual que cuando empezó |
+| `PROBAR_ESCALA_CURIOCITY.bat` | Prueba de escala con datos generados de CURIOCITY (2 a 50 millones) y la configuración base de GraphDB. Varias horas. Ver sección 9 |
 | `PROBAR_ESCALA_WATDIV.bat` | Prueba de escala con WatDiv, de 1 a 100 millones de triples (3 a 4 horas). Ver sección 9 |
 | `REVISAR_DATOS_GENERADOS.bat` | Corre las consultas sin GraphDB sobre los reales y sobre los generados |
 | `VOLVER_A_APRENDER_PERFIL.bat` | Vuelve a aprender el perfil desde `datos\reales`. Reemplaza los cambios hechos a mano en `perfil.json` (guarda una copia) |
@@ -128,6 +129,7 @@ Cada corrida deja una carpeta en `resultados\` con la fecha, el modo y los datos
 | `crudo\` | Cada medición en CSV |
 | `calidad\` | Resultados de las consultas de calidad, de la carga y de los reales |
 | `consultas\` | Las consultas tal como se ejecutaron |
+| `espacio.csv` | Disco de cada repositorio, total y por estructura (tripletas, contexto, lista de predicados, literales, Lucene...) |
 | `log_ultima_corrida.txt` (en `resultados\`) | Todo lo que salió en la ventana |
 
 En la ventana se ve el avance por fases (`== preparar`, `== caliente`...). Las líneas con `!` en amarillo son avisos; la corrida sigue.
@@ -190,11 +192,39 @@ Tiempo de las consultas de complejidad baja (B), media (M) y alta (A), con media
 
 Los gráficos de cajas de los tiempos, la descripción de la carga (archivos, MB, triples, piezas) y cómo se obtuvo cada número.
 
+### Espacio
+
+Cuánto ocupa cada repositorio en disco y cuánto agrega cada índice (la diferencia con el mismo repositorio sin ese índice). Se mide después de reiniciar el repositorio, cuando GraphDB ya escribió todo en disco; recién cargado, el disco aparece hasta tres veces más chico.
+
 ### El Excel de detalle
 
 Tiene la normalidad de cada grupo (Shapiro-Wilk), las estadísticas descriptivas completas, todas las pruebas de hipótesis, la estabilidad de la corrida, las comparaciones por pares y cada medición cruda. Se usa para revisar o para responder preguntas puntuales. La primera hoja tiene el índice.
 
-## 9. Prueba de escala con WatDiv (opcional)
+## 8b. Análisis entre cargas (para el artículo)
+
+Junta todas las corridas completas de `resultados\` y compara cada estrategia con su línea base, consulta por consulta, como en los estudios de diseño físico con TPC-H:
+
+```
+py framework\analisis_paper.py
+```
+
+También corre solo al final de la prueba de escala (fase `comparar`). Deja `resultados\analisis_paper\` con:
+
+| Archivo | Contenido |
+|---|---|
+| `Analisis_paper.xlsx` | Por consulta: media, DE, DE relativa, diferencia %, Wilcoxon pareado por corrida y p ajustado (Holm). Conteo de consultas que mejoran, no cambian o empeoran; tendencia entre cargas (desde qué carga conviene cada índice o si estorba); espacio; correlaciones; normalidad y atípicos; y las figuras |
+| `figuras\` | Las figuras en PNG (300 ppp) y PDF |
+| `datos\mediciones.csv` | Una fila por consulta y corrida |
+| `pares.csv` | Línea base y estrategia lado a lado, por iteración |
+| `analisis_paper.ipynb` | El mismo análisis como notebook para Colab: subir los CSV de `datos\` y ejecutar todo |
+
+## 9. Pruebas de escala (opcional)
+
+### Con datos de CURIOCITY
+
+Doble clic en `otros\PROBAR_ESCALA_CURIOCITY.bat`. Genera los datos que falten (2, 5, 10, 20 y 50 millones de triples, unos 14 GB en `datos\sinteticos`) y los carga con la configuración base de GraphDB, sin cambiar la memoria. Hasta 10 millones prueba todas las variantes de índices; después, solo la referencia, hasta que la carga falle o pase de 3 horas. La consulta A2 se mide 3 veces por tamaño y no en las rondas, porque tarda demasiado. Los tamaños y repeticiones están en `framework\config_escala_curiocity.json`.
+
+### Con WatDiv
 
 Mide hasta dónde soporta GraphDB, cargando de 1 a 100 millones de triples de WatDiv, un benchmark de estrés para almacenes RDF. No viene en GitHub porque ocupa unos 15 GB.
 
@@ -274,6 +304,7 @@ Después se pueden pasar por los dos scripts de la sección 11. Cargarlos en Gra
 | `No encuentro GraphDB en ...` | La ruta `bin` de `framework\config.json` está mal |
 | GraphDB no prende en 4 minutos | Otro GraphDB ya usa el puerto 7200, o falta memoria. Cerrar el otro o reiniciar |
 | `Falta Python 3` | Instalar Python y marcar "Add python.exe to PATH" |
+| `Python was not found` al usar `python` | Windows desvió el comando a la tienda. Usar `py` en su lugar; los .bat y el framework ya lo hacen solos |
 | `ModuleNotFoundError: No module named 'rdflib'` | `pip install rdflib` |
 | `IndexError` al correr un script de Python | Faltan los argumentos; ver los comandos de esta guía |
 | Todas las consultas dan 0 | Los datos no usan el vocabulario de la sección 4, o las palabras de búsqueda de `config.json` no existen en ellos |

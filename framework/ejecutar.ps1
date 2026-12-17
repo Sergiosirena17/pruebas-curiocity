@@ -147,6 +147,45 @@ function Disco($repo) {
     $d = Join-Path $homeG "data\repositories\$repo"
     if (Test-Path $d) { return [math]::Round((Get-ChildItem $d -Recurse -File | Measure-Object Length -Sum).Sum / 1MB, 2) } else { return "" }
 }
+function Asentar($repo) {
+    & curl.exe -s -o NUL -X POST "$base/rest/repositories/$repo/restart" | Out-Null
+    Start-Sleep 2; Listo $repo | Out-Null
+}
+function PartesDisco($repo) {
+    $h = [ordered]@{ tripletas_mb = 0.0; contexto_mb = 0.0; lista_predicados_mb = 0.0; literales_mb = 0.0; fts_mb = 0.0; conector_lucene_mb = 0.0; diccionario_mb = 0.0; historial_mb = 0.0; otros_mb = 0.0 }
+    $d = Join-Path $homeG "data\repositories\$repo"
+    if (-not (Test-Path $d)) { return $h }
+    foreach ($f in (Get-ChildItem $d -Recurse -File)) {
+        $rel = $f.FullName.Substring($d.Length + 1) -replace '^storage\\', ''
+        $top = ($rel -split '\\')[0]
+        $k = switch -Regex ($top) {
+            '^(pso|pos|psot|post)(\.index)?$' { "tripletas_mb"; break }
+            '^c(pso|pos|psot|post)' { "contexto_mb"; break }
+            '^predLists' { "lista_predicados_mb"; break }
+            '^literals-index' { "literales_mb"; break }
+            'fts|full-?text' { "fts_mb"; break }
+            '^lucene' { "conector_lucene_mb"; break }
+            '^(entities|classes|predicates)' { "diccionario_mb"; break }
+            '^history' { "historial_mb"; break }
+            default { "otros_mb" }
+        }
+        $h[$k] += $f.Length
+    }
+    foreach ($k in @($h.Keys)) { $h[$k] = [math]::Round($h[$k] / 1MB, 2) }
+    return $h
+}
+function FilaEspacio($repo, $variante, $extra) {
+    $vivo = Disco $repo
+    Asentar $repo
+    $s = Tamano $repo
+    $f = [ordered]@{}
+    if ($extra) { foreach ($k in $extra.Keys) { $f[$k] = $extra[$k] } }
+    $f.repo = $repo; $f.variante = $variante
+    $f.explicitas_wb = if ($s) { $s.explicit } else { "" }; $f.total_wb = if ($s) { $s.total } else { "" }
+    $f.disco_mb = Disco $repo; $f.disco_sin_asentar_mb = $vivo
+    $p = PartesDisco $repo; foreach ($k in $p.Keys) { $f[$k] = $p[$k] }
+    return [PSCustomObject]$f
+}
 function Estado($momento) {
     $os = Get-CimInstance Win32_OperatingSystem
     $cpu = (Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average
@@ -228,9 +267,14 @@ Paso "MONITOREO AUTOMATIZADO - CURIOCITY"
 Write-Output ("resultados en: " + $out)
 if ($capas.Count -eq 0 -or $fIns.Count -eq 0) { Write-Error "No hay archivos .ttl en $dDatos\$($cfg.datos.instancias)"; exit 1 }
 Write-Output ("dataset: {0} archivo(s) de ontologia y {1} de instancias, {2:N2} MB" -f $fOnt.Count, $fIns.Count, (($capas | Measure-Object bytes -Sum).Sum / 1MB))
-if (-not (Get-Command python -ErrorAction SilentlyContinue)) { Write-Error "Falta Python 3 (https://www.python.org)"; exit 1 }
-$faltan = & python -c "import importlib.util as u; print(' '.join(m for m in ['numpy','scipy','pandas','matplotlib','openpyxl','rdflib'] if u.find_spec(m) is None))"
-if ("$faltan".Trim()) { Write-Output "instalando librerias de Python: $faltan"; & python -m pip install --quiet ("$faltan".Trim() -split " ") }
+$py = $null
+foreach ($c in @("py", "python", "python3")) {
+    if (-not (Get-Command $c -ErrorAction SilentlyContinue)) { continue }
+    try { $v = & $c -c "import sys; print(sys.version_info[0])" 2>$null; if ("$v".Trim() -eq "3") { $py = $c; break } } catch { }
+}
+if (-not $py) { Write-Error "Falta Python 3 (https://www.python.org)"; exit 1 }
+$faltan = & $py -c "import importlib.util as u; print(' '.join(m for m in ['numpy','scipy','pandas','matplotlib','openpyxl','rdflib'] if u.find_spec(m) is None))"
+if ("$faltan".Trim()) { Write-Output "instalando librerias de Python: $faltan"; & $py -m pip install --quiet ("$faltan".Trim() -split " ") }
 if (-not (Test-Path (Join-Path $bin "graphdb.cmd"))) { Write-Error "No encuentro GraphDB en $bin (revisar config.json)"; exit 1 }
 if (@(Repos).Count -eq 0) { try { Invoke-RestMethod "$base/rest/repositories" -TimeoutSec 3 | Out-Null } catch { Write-Output "prendiendo GraphDB..."; Prender } }
 if ($continuar -and $listaFases -notcontains "preparar" -and @($listaFases | Where-Object { $_ -in "caliente", "cache", "frio" }).Count) {
@@ -241,7 +285,7 @@ Write-Output ("fases: " + ($listaFases -join ", ") + $(if ($rapido) { "   (modo 
 
 $varsArch = Join-Path $out "variables.json"
 if ($listaFases -contains "preparar") {
-    Fase "preparar"; foreach ($a in "preparacion.csv", "verificacion.csv", "dataset_archivos.csv", "dataset_grafos.csv") { Apartar $a }
+    Fase "preparar"; foreach ($a in "preparacion.csv", "verificacion.csv", "dataset_archivos.csv", "dataset_grafos.csv", "espacio.csv") { Apartar $a }
     Escribir (Join-Path $out "dataset_archivos.csv") ($capas | ForEach-Object { [PSCustomObject]@{ archivo = $_.archivo; tipo = $_.tipo; grafo = $_.grafo; bytes = $_.bytes; mb = [math]::Round($_.bytes / 1MB, 3) } })
     [IO.File]::WriteAllText((Join-Path $out "datos_usados.txt"), [IO.Path]::GetFullPath((Join-Path $dDatos $cfg.datos.instancias)), $utf)
     $vars = @{}; foreach ($p in $cfg.texto.PSObject.Properties) { $vars[$p.Name] = $p.Value }; foreach ($p in $cfg.umbrales.PSObject.Properties) { $vars[$p.Name] = $p.Value }
@@ -266,15 +310,15 @@ if ($listaFases -contains "preparar") {
         $exp = (Sparql $id "SELECT (COUNT(*) AS ?n) FROM <http://www.ontotext.com/explicit> WHERE { ?s ?p ?o }").n
         $tot = (Sparql $id "SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }").n
         $npz = (Sparql $id "SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p a $E22 }").n
-        $cms2 = ""; $lmb = ""
+        $cms2 = ""
         if ($v.repo -eq "texto") {
             $cms2 = (Pedir "$base/repositories/$id/statements" "application/sparql-update" (Join-Path $out "consultas\conector_lucene.rq") "*/*" 3600).ms
-            $ld = Get-ChildItem (Join-Path $homeG "data\repositories\$id") -Recurse -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "lucene" } | Select-Object -First 1
-            if ($ld) { $lmb = [math]::Round((Get-ChildItem $ld.FullName -Recurse -File | Measure-Object Length -Sum).Sum / 1MB, 2) }
         }
+        $fe = FilaEspacio $id $v.nombre $null
+        Escribir (Join-Path $out "espacio.csv") $fe
         Escribir (Join-Path $out "preparacion.csv") ([PSCustomObject]@{ repo = $id; variante = $v.nombre; cambio = ((AHash $v.cambio).GetEnumerator() | ForEach-Object { $_.Key + "=" + $_.Value }) -join "; "
             crear_ms = $cms; carga_ms = $ms; explicitas_wb = $s.explicit; deducidas_wb = $s.inferred; total_wb = $s.total
-            explicitas = $exp; total = $tot; piezas = $npz; disco_mb = (Disco $id); conector_lucene_ms = $cms2; conector_lucene_mb = $lmb })
+            explicitas = $exp; total = $tot; piezas = $npz; disco_mb = $fe.disco_mb; conector_lucene_ms = $cms2; conector_lucene_mb = $(if ($v.repo -eq "texto") { $fe.conector_lucene_mb } else { "" }) })
         Write-Output ("      carga {0} ms, {1} explicitas, {2} totales, {3} piezas" -f $ms, $exp, $tot, $npz)
     }
     $ver = foreach ($t in (Tareas)) { $m = Medir $t.repo $t.q; $i = Info $t.q
@@ -312,9 +356,13 @@ if ($listaFases -contains "preparar") {
     if ($temporal) { Borrar $idReal }
     Write-Output ("   calidad de los datos: comparada contra " + $refCal)
     FinFase
-} else {
-    if (-not (Test-Path $varsArch)) { Write-Error "Falta la fase preparar (no existe $varsArch). Usar -corrida con una corrida que ya la tenga."; exit 1 }
+} elseif (Test-Path $varsArch) {
     $o = [IO.File]::ReadAllText($varsArch, [Text.Encoding]::UTF8) | ConvertFrom-Json; $vars = AHash $o; Renderizar $vars
+} elseif ($cfg.escala.fuente -eq "curiocity" -and -not @($listaFases | Where-Object { $_ -notin "escala", "limpiar", "excel", "comparar" }).Count) {
+    $vars = @{}; foreach ($p in $cfg.texto.PSObject.Properties) { $vars[$p.Name] = $p.Value }; foreach ($p in $cfg.umbrales.PSObject.Properties) { $vars[$p.Name] = $p.Value }
+    Renderizar $vars
+} else {
+    Write-Error "Falta la fase preparar (no existe $varsArch). Usar -corrida con una corrida que ya la tenga."; exit 1
 }
 
 if ($listaFases -contains "opciones") {
@@ -329,7 +377,7 @@ if ($listaFases -contains "opciones") {
         $txt = if ($cambio.Count) { ($cambio.GetEnumerator() | Sort-Object Key | ForEach-Object { $_.Key + "=" + $_.Value }) -join "; " } else { "ninguno (referencia)" }
         Write-Output ("   [{0}/{1}] {2} {3}" -f $k, $nv, $v.id, $v.nombre)
         $fila = [ordered]@{ id = $v.id; grupo = $v.grupo; variante = $v.nombre; cambio = $txt; crear_ms = ""; carga_ms = ""; explicitas_wb = ""; deducidas_wb = ""; total_wb = ""
-            explicitas = ""; total = ""; disco_mb = ""; insertar_ms = ""; borrar_ms = ""; nota = "" }
+            explicitas = ""; total = ""; disco_mb = ""; disco_asentado = "si"; insertar_ms = ""; borrar_ms = ""; nota = "" }
         Borrar $id
         try { $fila.crear_ms = Crear $id $cambio } catch { $fila.nota = "no se pudo crear: " + $_.Exception.Message; Aviso $fila.nota; Escribir (Join-Path $out "opciones_repos.csv") ([PSCustomObject]$fila); Borrar $id; continue }
         if ($cambio["readOnly"] -eq "true") {
@@ -358,6 +406,7 @@ if ($listaFases -contains "opciones") {
         }
         $fila.insertar_ms = Mediana $ti; $fila.borrar_ms = Mediana $td
         $s = Tamano $id; if ($s) { $fila.explicitas_wb = $s.explicit; $fila.deducidas_wb = $s.inferred; $fila.total_wb = $s.total }
+        Asentar $id
         $fila.disco_mb = Disco $id
         Escribir (Join-Path $out "opciones_repos.csv") ([PSCustomObject]$fila)
         if (-not $conservar) { Borrar $id }
@@ -438,6 +487,25 @@ if ($listaFases -contains "rulesets") {
     FinFase
 }
 
+if ($listaFases -contains "espacio") {
+    Fase "espacio"; Apartar "espacio.csv"
+    $hay = Repos
+    foreach ($v in $vEst) {
+        $id = IdEst $v; Write-Output ("   " + $id + " (" + $v.nombre + ")")
+        $s = if ($hay -contains $id) { Tamano $id } else { $null }
+        $nuevo = $false
+        if (-not $s -or [double]$s.total -le 0) {
+            Borrar $id; Crear $id (AHash $v.cambio) | Out-Null; Cargar $id | Out-Null; $nuevo = $true
+            if ($v.repo -eq "texto") { Pedir "$base/repositories/$id/statements" "application/sparql-update" (Join-Path $out "consultas\conector_lucene.rq") "*/*" 3600 | Out-Null }
+        }
+        $fe = FilaEspacio $id $v.nombre $null
+        Escribir (Join-Path $out "espacio.csv") $fe
+        Write-Output ("      {0} MB en disco ({1} MB antes de asentar)" -f $fe.disco_mb, $fe.disco_sin_asentar_mb)
+        if ($nuevo -and -not $conservar) { Borrar $id }
+    }
+    FinFase
+}
+
 function MemGraphDB {
     $j = Get-CimInstance Win32_Process -Filter "Name='java.exe'" | Where-Object { $_.CommandLine -like "*$homeG*" } | Select-Object -First 1
     if ($j) { return [math]::Round((Get-Process -Id $j.ProcessId).WorkingSet64 / 1MB) } else { return "" }
@@ -446,11 +514,14 @@ function Juntar($a, $b) { $h = @{}; foreach ($k in $a.Keys) { $h[$k] = $a[$k] };
 if ($listaFases -contains "escala") {
     Fase "escala"
     $esc = $cfg.escala
+    $curio = ($esc.fuente -eq "curiocity")
     $dGr = Ruta $esc.carpeta
     $manArch = Join-Path $dGr "manifiesto.json"
-    if (-not (Test-Path $manArch)) { Aviso "no existe $manArch : primero hay que correr preparar_datos_grandes.py (ver LEEME)" }
+    if (-not $curio -and -not (Test-Path $manArch)) { Aviso "no existe $manArch : primero hay que correr preparar_datos_grandes.py (ver LEEME)" }
     else {
-        $partes = @(([IO.File]::ReadAllText($manArch, [Text.Encoding]::UTF8) | ConvertFrom-Json).partes)
+        $partes = if ($curio) { @() } else { @(([IO.File]::ReadAllText($manArch, [Text.Encoding]::UTF8) | ConvertFrom-Json).partes) }
+        $excl = @($esc.excluir_consultas | Where-Object { $_ })
+        $pocas = @($esc.consultas_pocas_veces | Where-Object { $_ })
         if ($esc.heap) { Write-Output ("   reiniciando GraphDB con " + $esc.heap + " de memoria (heap) para la prueba de escala"); $env:GDB_HEAP_SIZE = $esc.heap; Apagar; Prender }
         $script:timeoutQ = [int]$esc.timeout_consulta_s
         $vSel = @(foreach ($r in $esc.variantes) { $vEst | Where-Object { $_.repo -eq $r } })
@@ -464,12 +535,40 @@ if ($listaFases -contains "escala") {
         foreach ($tm in $esc.tamanos_millones) {
             if ($parar) { break }
             $etq = "$tm"; $meta = [double]$tm * 1e6
-            $k = 0; $acum = 0.0
-            while ($k -lt $partes.Count -and $acum -lt $meta) { $acum += [double]$partes[$k].triples; $k++ }
             if ($hechos -contains $etq) { Write-Output "   $tm M ya estaba medido en esta corrida; sigo con el siguiente"; continue }
-            if ($acum -lt $meta * 0.98) { Aviso ("el dataset tiene {0:N1} M triples; este tamano se mide con todo" -f ($acum / 1e6)) }
+            if ($curio) {
+                $dSz = Join-Path $dGr ([string][int64]$meta)
+                if (-not (Test-Path (Join-Path $dSz "*.ttl"))) {
+                    Write-Output ("   generando {0} M triples en {1}  ({2})" -f $tm, $dSz, (Get-Date -Format "HH:mm"))
+                    $swG = [Diagnostics.Stopwatch]::StartNew()
+                    & $py (Join-Path $raizAuto "generador\generar_ttl.py") --perfil (Join-Path $raizAuto "generador\perfil") --datos (Join-Path $dDatos "reales") --triples ([int64]$meta) --salida $dSz | Out-Null
+                    if ($LASTEXITCODE -ne 0) { Aviso "el generador fallo con $tm M; se detiene la prueba de escala"; break }
+                    Escribir (Join-Path $out "escala_generacion.csv") ([PSCustomObject]@{ tamano_m = $etq; minutos = [math]::Round($swG.Elapsed.TotalMinutes, 1); mb = [math]::Round((Get-ChildItem $dSz -Filter *.ttl | Measure-Object Length -Sum).Sum / 1MB, 1) })
+                }
+                $lote = @($capas | Where-Object { $_.tipo -eq "ontologia" } | ForEach-Object { [PSCustomObject]@{ archivo = $_.archivo; ruta = $_.ruta; grafo = $_.grafo; triples = 0 } })
+                $limMb = if ($esc.partir_desde_mb) { [double]$esc.partir_desde_mb } else { 0 }
+                foreach ($fa in (Get-ChildItem $dSz -Filter *.ttl | Sort-Object Name)) {
+                    $gr = NombreGrafo $fa.BaseName
+                    if ($limMb -gt 0 -and $fa.Length / 1MB -gt $limMb) {
+                        $dp = Join-Path $dSz ("partes\" + $fa.BaseName)
+                        if (-not (Test-Path (Join-Path $dp "*.ttl"))) {
+                            Write-Output ("   partiendo {0} ({1:N0} MB)" -f $fa.Name, ($fa.Length / 1MB))
+                            & $py (Join-Path $aqui "partir_ttl.py") $fa.FullName $dp ([int]$esc.lineas_por_parte) | Out-Null
+                        }
+                        $lote += @(Get-ChildItem $dp -Filter *.ttl | Sort-Object Name | ForEach-Object { [PSCustomObject]@{ archivo = $_.Name; ruta = $_.FullName; grafo = $gr; triples = 0 } })
+                    } else {
+                        $lote += [PSCustomObject]@{ archivo = $fa.Name; ruta = $fa.FullName; grafo = $gr; triples = 0 }
+                    }
+                }
+                $k = $lote.Count; $acum = $meta
+            } else {
+                $k = 0; $acum = 0.0
+                while ($k -lt $partes.Count -and $acum -lt $meta) { $acum += [double]$partes[$k].triples; $k++ }
+                if ($acum -lt $meta * 0.98) { Aviso ("el dataset tiene {0:N1} M triples; este tamano se mide con todo" -f ($acum / 1e6)) }
+                $lote = @(for ($i = 0; $i -lt $k; $i++) { [PSCustomObject]@{ archivo = $partes[$i].archivo; ruta = (Join-Path $dGr $partes[$i].archivo); grafo = $esc.grafo; triples = [double]$partes[$i].triples } })
+            }
             $activos = if ([double]$tm -le [double]$esc.todas_las_variantes_hasta_millones) { $vSel } else { @($vSel | Where-Object { $_.repo -eq "ref" }) }
-            Paso ("   --- {0} M: {1} partes, {2:N0} triples de WatDiv, {3} repositorio(s)  ({4})" -f $tm, $k, $acum, $activos.Count, (Get-Date -Format "HH:mm"))
+            Paso ("   --- {0} M: {1} archivos, {2:N0} triples {3}, {4} repositorio(s)  ({5})" -f $tm, $k, $acum, $(if ($curio) { "de CURIOCITY" } else { "de WatDiv" }), $activos.Count, (Get-Date -Format "HH:mm"))
             Estado ("escala_" + $etq + "M_inicio")
             $resumen = @()
             foreach ($v in $activos) {
@@ -482,11 +581,11 @@ if ($listaFases -contains "escala") {
                 try {
                     $cam = AHash $v.cambio; $cam["queryTimeout"] = [string]$esc.timeout_consulta_s
                     Crear $id $cam | Out-Null
-                    if ($esc.incluir_curiocity) { Cargar $id | Out-Null }
+                    if (-not $curio -and $esc.incluir_curiocity) { Cargar $id | Out-Null }
                     for ($i = 0; $i -lt $k; $i++) {
-                        $p = $partes[$i]
-                        $ms = CargarArchivo $id (Join-Path $dGr $p.archivo) $esc.grafo; $msP += $ms; $acP += [double]$p.triples
-                        Escribir (Join-Path $out "crudo\escala_carga.csv") ([PSCustomObject]@{ tamano_m = $etq; variante = $v.nombre; parte = $i + 1; triples = $p.triples; ms = $ms
+                        $p = $lote[$i]
+                        $ms = CargarArchivo $id $p.ruta $p.grafo; $msP += $ms; $acP += [double]$p.triples
+                        Escribir (Join-Path $out "crudo\escala_carga.csv") ([PSCustomObject]@{ tamano_m = $etq; variante = $v.nombre; parte = $i + 1; archivo = $p.archivo; triples = $p.triples; ms = $ms
                             acumulado_triples = $acP; acumulado_min = [math]::Round($sw.Elapsed.TotalMinutes, 2) })
                         Write-Progress -Activity ("carga de " + $id + " (" + $tm + " M)") -Status ("parte {0} de {1}" -f ($i + 1), $k) -PercentComplete (($i + 1) * 100 / $k)
                         if ($sw.Elapsed.TotalMinutes -gt [double]$esc.limite_minutos_carga) { throw ("la carga supero el limite de " + $esc.limite_minutos_carga + " minutos") }
@@ -502,12 +601,28 @@ if ($listaFases -contains "escala") {
                 $fr.carga_partes_s = [math]::Round($msP / 1000, 1)
                 if ($msP -gt 0) { $fr.triples_por_s = [math]::Round($acum / ($msP / 1000)) }
                 $s = Tamano $id; if ($s) { $fr.explicitas_wb = $s.explicit; $fr.deducidas_wb = $s.inferred; $fr.total_wb = $s.total }
-                $fr.disco_mb = Disco $id; $fr.graphdb_mb_carga = MemGraphDB
+                if ($curio -and $s -and $msP -gt 0) { $fr.triples_por_s = [math]::Round([double]$s.explicit / ($msP / 1000)) }
+                $fr.graphdb_mb_carga = MemGraphDB
+                if ($fr.estado -eq "completo") {
+                    $fe = FilaEspacio $id $v.nombre ([ordered]@{ tamano_m = $etq })
+                    Escribir (Join-Path $out "espacio.csv") $fe; $fr.disco_mb = $fe.disco_mb
+                } else { $fr.disco_mb = Disco $id }
                 Write-Output ("      {0,-22} {1} en {2} min ({3:N0} triples/s), {4} MB en disco" -f $id, $fr.estado, $fr.carga_min, $fr.triples_por_s, $fr.disco_mb)
                 $resumen += $fr
             }
             $ok = @($resumen | Where-Object { $_.estado -eq "completo" })
             if ($ok.Count) {
+                if ($curio -and -not $vars["PIEZA"]) {
+                    $idr = @($ok | Where-Object { $_.repo -eq ($pre + "esc_ref") })[0].repo; if (-not $idr) { $idr = $ok[0].repo }
+                    $pz = @(Sparql $idr "SELECT ?g (COUNT(DISTINCT ?p) AS ?n) WHERE { GRAPH ?g { ?p a $E22 } } GROUP BY ?g ORDER BY DESC(?n)")
+                    $vars["GRAFO"] = if ($pz.Count) { $pz[0].g } else { $lote[-1].grafo }
+                    $pi = @(Sparql $idr "SELECT ?p WHERE { GRAPH <$($vars['GRAFO'])> { ?p a $E22 } } ORDER BY ?p LIMIT 1")
+                    $vars["PIEZA"] = if ($pi.Count) { "<" + $pi[0].p + ">" } else { "<urn:sin:pieza>" }
+                    [IO.File]::WriteAllText($varsArch, ($vars | ConvertTo-Json), $utf)
+                    Renderizar $vars
+                    Write-Output ("      grafo de prueba: " + $vars["GRAFO"] + "   pieza de prueba: " + $vars["PIEZA"])
+                }
+                if ($curio) { $vEsc = @{} }
                 if (-not $vEsc) {
                     $idr = @($ok | Where-Object { $_.repo -eq ($pre + "esc_ref") })[0].repo; if (-not $idr) { $idr = $ok[0].repo }
                     $vEsc = @{}
@@ -522,20 +637,39 @@ if ($listaFases -contains "escala") {
                     Renderizar (Juntar $vars $vEsc)
                     Write-Output ("      constantes: " + (($vEsc.GetEnumerator() | Sort-Object Key | ForEach-Object { $_.Key + "=" + ($_.Value -replace '.*[/#]', '' -replace '>', '') }) -join ", "))
                 }
-                $pool = @(Get-ChildItem (Join-Path $dq "complejidad") -Filter *.rq | Sort-Object Name)
+                $pool = @(Get-ChildItem (Join-Path $dq "complejidad") -Filter *.rq | Sort-Object Name | Where-Object { $excl -notcontains $_.BaseName })
                 $nd = @($vEst | ForEach-Object { $_.dirigidas } | Where-Object { $_ } | Sort-Object -Unique)
                 $dir = @($nd | ForEach-Object { Get-Item (Join-Path $dq "opciones\$_.rq") })
                 $tex = @(Get-ChildItem (Join-Path $dq "texto") -Filter *.rq | Sort-Object Name)
-                $wq = @(Get-ChildItem (Join-Path $dq "escala") -Filter "W_*.rq" | Sort-Object Name)
-                $wtF = Get-Item (Join-Path $dq "escala\WT_filter.rq"); $wtS = Get-Item (Join-Path $dq "escala\WT_fts.rq")
                 $tareas = New-Object System.Collections.ArrayList
-                foreach ($fr in $ok) {
-                    $rp = $fr.repo.Substring(($pre + "esc_").Length)
-                    $qs = if ($rp -eq "texto") { $tex + $wq + @($wtF, $wtS) } else { $pool + $dir + $wq + @($wtF) }
-                    foreach ($q in $qs) { [void]$tareas.Add([PSCustomObject]@{ repo = $fr.repo; variante = $fr.variante; q = $q }) }
+                if ($curio) {
+                    foreach ($fr in $ok) {
+                        $rp = $fr.repo.Substring(($pre + "esc_").Length)
+                        $qs = if ($rp -eq "texto") { $tex } else { $pool + $dir }
+                        foreach ($q in $qs) { [void]$tareas.Add([PSCustomObject]@{ repo = $fr.repo; variante = $fr.variante; q = $q }) }
+                    }
+                } else {
+                    $wq = @(Get-ChildItem (Join-Path $dq "escala") -Filter "W_*.rq" | Sort-Object Name)
+                    $wtF = Get-Item (Join-Path $dq "escala\WT_filter.rq"); $wtS = Get-Item (Join-Path $dq "escala\WT_fts.rq")
+                    foreach ($fr in $ok) {
+                        $rp = $fr.repo.Substring(($pre + "esc_").Length)
+                        $qs = if ($rp -eq "texto") { $tex + $wq + @($wtF, $wtS) } else { $pool + $dir + $wq + @($wtF) }
+                        foreach ($q in $qs) { [void]$tareas.Add([PSCustomObject]@{ repo = $fr.repo; variante = $fr.variante; q = $q }) }
+                    }
                 }
                 Write-Output ("      caliente: {0} + {1} rondas de {2} consultas" -f $esc.calentamiento, $esc.reps, $tareas.Count)
                 for ($i = 0; $i -lt [int]$esc.calentamiento; $i++) { foreach ($t in $tareas) { Medir $t.repo $t.q | Out-Null } }
+                $idR0 = $pre + "esc_ref"
+                if ($pocas.Count -and @($ok | Where-Object { $_.repo -eq $idR0 }).Count) {
+                    $vR0 = ($vEst | Where-Object { $_.repo -eq "ref" }).nombre
+                    foreach ($n in $pocas) {
+                        $qp = Get-Item (Join-Path $dq "complejidad\$n.rq") -ErrorAction SilentlyContinue; if (-not $qp) { continue }
+                        $filas = @()
+                        for ($j = 1; $j -le [int]$esc.pocas_veces_reps; $j++) { $f = Fila "escala_pocas" $j 1 ([PSCustomObject]@{ repo = $idR0; variante = $vR0; q = $qp }) (Medir $idR0 $qp); $f | Add-Member tamano_m $etq; $filas += $f }
+                        Escribir (Join-Path $out "crudo\escala_caliente.csv") $filas
+                        Write-Output ("      {0}: {1} ms (mediana de {2})" -f $n, (Mediana ($filas | ForEach-Object { [double]$_.ms })), $filas.Count)
+                    }
+                }
                 for ($r = 1; $r -le [int]$esc.reps; $r++) {
                     $filas = New-Object System.Collections.ArrayList; $o = 0
                     foreach ($t in (Barajar $tareas)) { $o++; $f = Fila "escala" $r $o $t (Medir $t.repo $t.q); $f | Add-Member tamano_m $etq; [void]$filas.Add($f) }
@@ -573,7 +707,7 @@ if ($listaFases -contains "escala") {
             Estado ("escala_" + $etq + "M_fin")
             if (-not $conservar) { foreach ($fr in $resumen) { Borrar $fr.repo } }
             Write-Output "      actualizando el Excel con lo medido hasta ahora..."
-            & python (Join-Path $aqui "analizar_excel.py") $out | Out-Null
+            & $py (Join-Path $aqui "analizar_excel.py") $out | Out-Null
         }
         $script:timeoutQ = if ($cfg.timeout_consulta_s) { [int]$cfg.timeout_consulta_s } else { 120 }
         if ($esc.heap) { Write-Output "   GraphDB vuelve a su memoria normal"; Remove-Item Env:GDB_HEAP_SIZE -ErrorAction SilentlyContinue; Apagar; Prender }
@@ -589,6 +723,10 @@ if ($listaFases -contains "limpiar" -and -not $conservar) {
 if ($listaFases -contains "excel") {
     Paso "`n== excel"
     Estado "fin"
-    & python (Join-Path $aqui "analizar_excel.py") $out
+    & $py (Join-Path $aqui "analizar_excel.py") $out
+}
+if ($listaFases -contains "comparar") {
+    Paso "`n== comparar cargas"
+    & $py (Join-Path $aqui "analisis_paper.py")
 }
 Paso ("`nlisto. resultados en " + $out)
