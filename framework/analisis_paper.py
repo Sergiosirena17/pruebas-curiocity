@@ -269,9 +269,12 @@ def comparar(specs, M):
     if df.empty:
         return df
     df["p_holm"] = np.nan
-    for _, g in df.groupby(["carga", "familia"], observed=True):
+    df["p_minimo"] = np.nan
+    for _, g in df.groupby(["carga", "familia", "comparacion"], observed=True):
         df.loc[g.index, "p_holm"] = holm(g["p"].to_numpy())
-    df["resultado"] = np.where(df["p_holm"] <= ALFA, np.where(df["media_estr_ms"] < df["media_base_ms"], "Mejora", "Empeora"), "Sin diferencia")
+        df.loc[g.index, "p_minimo"] = 2.0 / 2.0 ** g["n"].astype(float) * g["p"].notna().sum()
+    df["resultado"] = np.where(df["p_holm"] <= ALFA, np.where(df["media_estr_ms"] < df["media_base_ms"], "Mejora", "Empeora"),
+                               np.where(df["p_minimo"] > ALFA, "No concluyente", "Sin diferencia"))
     df["magnitud"] = df["diferencia_pct"].map(magnitud)
     return df
 
@@ -280,10 +283,10 @@ def conteo(comp, por=("carga", "familia", "comparacion")):
     if comp.empty:
         return pd.DataFrame()
     g = comp.groupby(list(por), observed=True)["resultado"].value_counts().unstack(fill_value=0)
-    for c in ("Mejora", "Sin diferencia", "Empeora"):
+    for c in ("Mejora", "Sin diferencia", "Empeora", "No concluyente"):
         if c not in g:
             g[c] = 0
-    g = g[["Mejora", "Sin diferencia", "Empeora"]]
+    g = g[["Mejora", "Sin diferencia", "Empeora", "No concluyente"]]
     g.insert(0, "consultas", g.sum(axis=1))
     g["pct_mejora"] = (g["Mejora"] / g["consultas"] * 100).round(1)
     return g.reset_index()
@@ -453,7 +456,10 @@ def eje_carga(ax, cargas, orden):
     x = cargas.set_index("carga").loc[orden, "explicitas"].to_numpy(float)
     ax.set_xscale("log")
     ax.set_xticks(x)
-    ax.set_xticklabels([o.replace(" (", "\n(") for o in orden], rotation=0)
+    if len(orden) > 4:
+        ax.set_xticklabels([o.split(" (")[0] for o in orden], rotation=45, ha="right", rotation_mode="anchor")
+    else:
+        ax.set_xticklabels([o.replace(" (", "\n(") for o in orden], rotation=0)
     ax.xaxis.set_minor_locator(NullLocator())
     ax.set_xlim(x.min() / 1.6, x.max() * 1.6)
     return dict(zip(orden, x))
@@ -461,6 +467,8 @@ def eje_carga(ax, cargas, orden):
 
 def fig_tiempos_por_carga(largo, cargas, orden, out):
     ok = largo[(largo["codigo"].astype(str) == "200") & (largo["estado"] == "caliente") & (largo["repo_tipo"] == "ref")]
+    pocas = largo[(largo["estado"] == "pocas") & (largo["repo_tipo"] == "ref")]
+    limite = False
     perf = [p for p in ("baja", "media", "alta") if p in set(ok["perfil"])]
     cs = [c for c in orden if c in set(ok["carga"])]
     if not perf or len(cs) < 2:
@@ -476,7 +484,27 @@ def fig_tiempos_por_carga(largo, cargas, orden, out):
             x = [xs[c] for c in med.index]
             ax.fill_between(x, q1.to_numpy(), q3.to_numpy(), color=SERIE[i % 3], alpha=0.15, linewidth=0)
             ax.plot(x, med.to_numpy(), color=SERIE[i % 3], linewidth=1.5, marker="o", markersize=4)
-            fin.setdefault(ax, []).append((x[-1], med.iloc[-1], q.split("_")[0]))
+            ux, uy = x[-1], med.iloc[-1]
+            pz = pocas[(pocas["consulta"] == q) & ~pocas["carga"].isin(list(med.index))]
+            if len(pz):
+                bien = pz[pz["codigo"].astype(str) == "200"].groupby("carga", observed=True)["ms"].median()
+                cortes = pz[pz["codigo"].astype(str) != "200"].groupby("carga", observed=True)["ms"].median()
+                bien = bien[[c for c in cs if c in bien.index]]
+                cortes = cortes[[c for c in cs if c in cortes.index]]
+                xb = [ux] + [xs[c] for c in bien.index]
+                yb = [uy] + list(bien.to_numpy())
+                if len(cortes):
+                    xb.append(xs[cortes.index[0]])
+                    yb.append(cortes.iloc[0])
+                ax.plot(xb, yb, color=SERIE[i % 3], linewidth=1.2, linestyle="--", marker="o", markersize=4, markevery=list(range(1, len(xb) - (1 if len(cortes) else 0))))
+                if len(cortes):
+                    limite = True
+                    ax.plot([xs[c] for c in cortes.index], cortes.to_numpy(), linestyle="none", marker="^", markersize=6,
+                            markerfacecolor="white", markeredgecolor=SERIE[i % 3], markeredgewidth=1.2)
+                    ux, uy = xs[cortes.index[-1]], cortes.iloc[-1]
+                elif len(bien):
+                    ux, uy = xs[bien.index[-1]], bien.iloc[-1]
+            fin.setdefault(ax, []).append((ux, uy, q.split("_")[0]))
         ax.set_title(f"Complejidad {PERFILES[p].lower()}")
     log_y(ejes[0])
     for ax in ejes:
@@ -485,8 +513,16 @@ def fig_tiempos_por_carga(largo, cargas, orden, out):
     for ax, it in fin.items():
         separar(ax, it)
     rotulos(fig, ejes, "Carga (triples explícitos)", "Tiempo de respuesta (ms)")
+    nota = ""
+    if len(pocas):
+        nota = " La línea discontinua es la mediana de 3 ejecuciones fuera de las rondas, para consultas demasiado lentas."
+    if limite:
+        nota += " El triángulo indica que la consulta no terminó dentro del límite de 10 minutos."
+        fig.legend(handles=[Line2D([], [], color=TINTA2, linestyle="--", marker="o", markersize=4, label="Medida aparte (3 ejecuciones)"),
+                            Line2D([], [], color=TINTA2, linestyle="none", marker="^", markersize=6, markerfacecolor="white", label="No terminó en 10 min")],
+                   loc="outside upper center", ncol=2, frameon=False, fontsize=7)
     guardar(fig, out, "f01_tiempo_por_carga", "Tiempo de respuesta según la carga, por perfil de consulta",
-            "Mediana de las corridas con caché caliente en el repositorio de referencia; la banda es el rango intercuartílico. Ambos ejes en escala logarítmica.")
+            "Mediana de las corridas con caché caliente en el repositorio de referencia; la banda es el rango intercuartílico. Ambos ejes en escala logarítmica." + nota)
 
 
 def fig_distribucion(largo, orden, out):
@@ -535,12 +571,12 @@ def fig_mapa_indices(comp, orden, out):
         g = t[t["carga"] == c]
         z = np.zeros((len(filas), len(qs)))
         for _, r in g.iterrows():
-            if r["resultado"] != "Sin diferencia":
+            if r["resultado"] in ("Mejora", "Empeora"):
                 v = np.log2(r["razon"])
                 z[filas.index(r["comparacion"]), qs.index(r["consulta"])] = np.sign(v) * max(abs(v), 0.55)
         ax.imshow(np.clip(z, -2.2, 2.2), cmap=cmap, vmin=-2.2, vmax=2.2, aspect="auto")
         for _, r in g.iterrows():
-            if r["resultado"] != "Sin diferencia":
+            if r["resultado"] in ("Mejora", "Empeora"):
                 i, j = filas.index(r["comparacion"]), qs.index(r["consulta"])
                 ax.text(j, i, numero(round(r["razon"], 1)), ha="center", va="center", fontsize=7, color="white" if abs(np.log2(r["razon"])) > 1 else TINTA)
         ax.set_yticks(range(len(filas)))
@@ -578,7 +614,7 @@ def fig_tendencia_indices(comp, cargas, var, orden, out):
             x = [xs[c] for c in g.index]
             ax.plot(x, g["razon"], color=SERIE[i], linewidth=1.5, zorder=2)
             for xi, (_, r) in zip(x, g.iterrows()):
-                lleno = r["resultado"] != "Sin diferencia"
+                lleno = r["resultado"] in ("Mejora", "Empeora")
                 ax.plot(xi, r["razon"], marker="o", markersize=5.5, color=SERIE[i], markerfacecolor=SERIE[i] if lleno else "white", markeredgewidth=1.2, zorder=3)
             fin.append((x[-1], g["razon"].iloc[-1], q.split("_")[0]))
         ax.axhline(1, color=TINTA2, linewidth=0.8, linestyle=(0, (3, 2)), zorder=1)
@@ -672,12 +708,12 @@ def fig_significancia(comp, orden, out):
     for ax, (f, k) in zip(ejes, paneles):
         g = comp[(comp["familia"] == f) & (comp["comparacion"] == k)]
         c0 = np.zeros(len(cs))
-        for res, col in (("Mejora", MEJORA), ("Sin diferencia", NEUTRO), ("Empeora", EMPEORA)):
+        for res, col in (("Mejora", MEJORA), ("Sin diferencia", NEUTRO), ("Empeora", EMPEORA), ("No concluyente", "#f2f2f2")):
             v = np.array([(g[(g["carga"] == c) & (g["resultado"] == res)]).shape[0] for c in cs])
             ax.barh(range(len(cs)), v, left=c0, color=col, height=0.62, edgecolor="white", linewidth=1)
             for i, (a, b) in enumerate(zip(c0, v)):
                 if b > 0:
-                    ax.text(a + b / 2, i, str(b), ha="center", va="center", fontsize=6.5, color="white" if res != "Sin diferencia" else TINTA)
+                    ax.text(a + b / 2, i, str(b), ha="center", va="center", fontsize=6.5, color="white" if res in ("Mejora", "Empeora") else TINTA)
             c0 = c0 + v
         ax.set_yticks(range(len(cs)))
         ax.set_yticklabels(cs)
@@ -686,9 +722,10 @@ def fig_significancia(comp, orden, out):
         ax.grid(axis="y", visible=False)
     ejes[0].invert_yaxis()
     rotulos(fig, ejes, "Consultas")
-    leyenda(fig, [Patch(facecolor=MEJORA, label="Mejora significativa"), Patch(facecolor=NEUTRO, label="Sin diferencia"), Patch(facecolor=EMPEORA, label="Empeora significativa")])
+    leyenda(fig, [Patch(facecolor=MEJORA, label="Mejora significativa"), Patch(facecolor=NEUTRO, label="Sin diferencia"), Patch(facecolor=EMPEORA, label="Empeora significativa"),
+                  Patch(facecolor="#f2f2f2", edgecolor="#d0d0d0", label="No concluyente (pocas repeticiones)")])
     guardar(fig, out, "f07_significancia", "Cuántas consultas cambian de forma significativa con cada estrategia, por carga",
-            "Conteo de consultas según el resultado de Wilcoxon pareado (p ajustado por Holm ≤ 0,05). Permite ver si la conclusión de una carga se mantiene en las demás.")
+            "Conteo de consultas según el resultado de Wilcoxon pareado (p ajustado por Holm ≤ 0,05). «No concluyente»: con tan pocas repeticiones la prueba no puede llegar a ser significativa. Permite ver si la conclusión de una carga se mantiene en las demás.")
 
 
 def fig_espacio(esp, aporte, cargas, orden, out):
@@ -835,7 +872,7 @@ COLUMNAS = {"carga": "Carga", "familia": "Familia", "comparacion": "Comparación
             "linea_base": "Línea base", "estrategia": "Estrategia", "n": "n", "media_base_ms": "Media base (ms)", "de_base_ms": "DE base (ms)",
             "der_base": "DE relativa base", "media_estr_ms": "Media estrategia (ms)", "de_estr_ms": "DE estrategia (ms)", "der_estr": "DE relativa estrategia",
             "mediana_base_ms": "Mediana base (ms)", "mediana_estr_ms": "Mediana estrategia (ms)", "diferencia_pct": "Diferencia (%)",
-            "razon": "Veces más rápido", "w": "W de Wilcoxon", "p": "p", "p_holm": "p ajustado (Holm)", "resultado": "Resultado", "magnitud": "Magnitud",
+            "razon": "Veces más rápido", "w": "W de Wilcoxon", "p": "p", "p_holm": "p ajustado (Holm)", "p_minimo": "p ajustado más bajo posible", "resultado": "Resultado", "magnitud": "Magnitud",
             "consultas": "Consultas", "pct_mejora": "% que mejora", "explicitas": "Triples explícitos", "totales": "Triples totales",
             "origen": "Origen", "corrida": "Corrida", "carga_min": "Minutos de carga", "disco_mb": "Disco (MB)", "estado": "Estado",
             "repo_tipo": "Repositorio", "variante": "Variante", "media_ms": "Media (ms)", "de_ms": "DE (ms)", "der": "DE relativa",
@@ -923,8 +960,8 @@ LECTURA = [
     "",
     "Qué se compara. Cada estrategia se contrasta con su línea base, igual que en el estudio de PostgreSQL con TPC-H: el mismo repositorio sin el índice frente a con el índice, FILTER frente a Lucene o FTS, caché de 1 MB frente a la normal, y arranque en frío frente a caché caliente.",
     "Corridas. Cada consulta se repite en rondas (30 en las tres cargas del estudio, 10 en la prueba de escala). En cada ronda se ejecutan todas las consultas en orden aleatorio, así que la línea base y la estrategia de una misma ronda se miden en las mismas condiciones.",
-    "Prueba estadística. Wilcoxon de rangos con signo, pareado por ronda, de dos colas. Se usa porque la mayoría de los tiempos no siguen una distribución normal (ver la hoja Normalidad). Los p se ajustan con Holm dentro de cada familia de comparaciones y carga.",
-    "Resultado. «Mejora» o «Empeora» solo cuando el p ajustado es ≤ 0,05; si no, «Sin diferencia». La magnitud resume la diferencia de medias: pequeña (< 10 %), moderada (10 a 50 %) o grande (> 50 %).",
+    "Prueba estadística. Wilcoxon de rangos con signo, pareado por ronda, de dos colas. Se usa porque la mayoría de los tiempos no siguen una distribución normal (ver la hoja Normalidad). Los p se ajustan con Holm dentro de cada estrategia y carga (por ejemplo, todas las consultas del índice de contexto con 1 M).",
+    "Resultado. «Mejora» o «Empeora» solo cuando el p ajustado es ≤ 0,05; si no, «Sin diferencia». «No concluyente» indica que con ese número de repeticiones el p más bajo posible de Wilcoxon (2/2^n) ya supera el umbral, como en el frío de la prueba de escala (3 repeticiones). La magnitud resume la diferencia de medias: pequeña (< 10 %), moderada (10 a 50 %) o grande (> 50 %).",
     "Columnas como en el artículo. Media, desviación estándar (DE), DE relativa (DE / media), diferencia porcentual entre estrategia y línea base, estadístico W y p.",
     "Veces más rápido. Media de la línea base dividida por la media de la estrategia. Mayor que 1: la estrategia acelera; menor que 1: estorba.",
     "Tendencia y umbral. La hoja Tendencia pone lado a lado el resultado de cada consulta en todas las cargas. «Conviene desde» es la primera carga a partir de la cual la estrategia mejora de forma significativa en todas las cargas mayores.",
@@ -1065,7 +1102,7 @@ def principal():
     print("cargas:", ", ".join(cargas["carga"]))
     comp = analizar(salida / "datos", salida)
     notebook(salida / "analisis_paper.ipynb")
-    print(f"{len(comp)} comparaciones, {(comp['resultado'] != 'Sin diferencia').sum()} significativas, {len(FIGURAS)} figuras")
+    print(f"{len(comp)} comparaciones, {comp['resultado'].isin(['Mejora', 'Empeora']).sum()} significativas, {len(FIGURAS)} figuras")
     print("Excel:", salida / "Analisis_paper.xlsx")
 
 
