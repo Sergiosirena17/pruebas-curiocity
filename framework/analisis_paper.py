@@ -1,6 +1,7 @@
 import argparse
 import ast
 import json
+import re
 import sys
 import warnings
 from pathlib import Path
@@ -14,6 +15,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
+from matplotlib.text import Text
 from matplotlib.ticker import FixedLocator, FuncFormatter, LogLocator, MaxNLocator, NullLocator
 
 warnings.filterwarnings("ignore")
@@ -377,10 +379,60 @@ def estilo():
 FIGURAS = []
 
 
+INGLES = {"Complejidad baja": "Low complexity", "Complejidad media": "Medium complexity", "Complejidad alta": "High complexity",
+          "Carga (triples explícitos)": "Load (explicit triples)", "Tiempo de respuesta (ms)": "Response time (ms)",
+          "Veces más rápido con el índice": "Speed-up with the index", "Mediana del tiempo (ms)": "Median time (ms)", "Consultas": "Queries",
+          "Medida aparte (3 ejecuciones)": "Measured separately (3 runs)", "No terminó en 10 min": "Did not finish in 10 min",
+          "Con el índice es más rápido": "Faster with the index", "Con el índice es más lento": "Slower with the index",
+          "Sin diferencia significativa": "No significant difference", "Diferencia significativa": "Significant difference",
+          "Zona donde el índice estorba": "Index makes the query slower", "Mejora significativa": "Significant improvement",
+          "Empeora significativa": "Significant slowdown", "Sin diferencia": "No difference",
+          "No concluyente (pocas repeticiones)": "Inconclusive (too few runs)", "Caliente frente a frío": "Warm vs cold",
+          "2 GB frente a 1 MB": "2 GB vs 1 MB", "Caché de páginas: ": "Page cache: ", "Caché de 1 MB": "1 MB page cache",
+          "Caliente": "Warm", "Frío": "Cold", "(caliente)": "(warm)", "(frío)": "(cold)", "Carga: ": "Load: ", "Índice: ": "Index: ",
+          "Caché de idioma": "Language tag cache", "Lista de predicados": "Predicate list", "Literales": "Literals", "Contexto": "Context",
+          "Tripletas (PSO, POS)": "Triples (PSO, POS)", "Índice de contexto": "Context index", "Índice de literales": "Literal index",
+          "Diccionario de entidades": "Entity dictionary", "Historial y otros": "History and other", "FTS integrado": "FTS",
+          "Conector Lucene": "Lucene connector", "MB en disco": "MB on disk", "Composición del repositorio de referencia": "Reference repository on disk",
+          "MB adicionales": "Additional MB", "Costo en disco de cada estructura": "Disk cost of each structure",
+          "Correlación de Spearman": "Spearman correlation", "Tiempo de carga (s)": "Load time (s)", "Tiempo de carga": "Load time",
+          "Velocidad de carga": "Load throughput", "Espacio en disco": "Disk usage", "Triples por segundo": "Triples per second", "Minutos": "Minutes",
+          "Tiempo (ms)": "Time (ms)", "Páginas leídas": "Pages read", "Fallos de caché": "Cache misses", "Filas devueltas": "Rows returned",
+          "Triples del repositorio": "Repository triples", "Reales": "Real"}
+PATRON_INGLES = re.compile("|".join(re.escape(k) for k in sorted(INGLES, key=len, reverse=True)))
+
+
+def traducir(t):
+    if not t:
+        return t
+    if re.fullmatch(r"-?[\d.,]+( MB)?", t):
+        return t.translate(str.maketrans(".,", ",."))
+    t = PATRON_INGLES.sub(lambda m: INGLES[m.group(0)], t)
+    return re.sub(r"(\d+) mil\b", r"\1K", t)
+
+
+def a_ingles(fig):
+    for tx in fig.findobj(Text):
+        tx.set_text(traducir(tx.get_text()))
+    for ax in fig.axes:
+        for eje in (ax.xaxis, ax.yaxis):
+            f = eje.get_major_formatter()
+            if getattr(f, "traducido", False):
+                continue
+            nuevo = FuncFormatter(lambda x, pos=None, f=f: traducir(f(x, pos)))
+            nuevo.traducido = True
+            eje.set_major_formatter(nuevo)
+
+
 def guardar(fig, carpeta, nombre, titulo, lectura):
     carpeta.mkdir(parents=True, exist_ok=True)
     fig.savefig(carpeta / f"{nombre}.png")
     fig.savefig(carpeta / f"{nombre}.pdf")
+    en = carpeta.parent / f"{carpeta.name}_en"
+    en.mkdir(parents=True, exist_ok=True)
+    a_ingles(fig)
+    fig.savefig(en / f"{nombre}.png")
+    fig.savefig(en / f"{nombre}.pdf")
     plt.close(fig)
     FIGURAS.append({"archivo": f"{nombre}.png", "figura": titulo, "como_leerla": lectura})
 
@@ -430,7 +482,11 @@ def log_y(ax, razon=False):
 
 def log_x(ax):
     ax.set_xscale("log")
-    ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
+    lo, hi = ax.get_xlim()
+    marcas = [10.0 ** k for k in range(int(np.floor(np.log10(lo))), int(np.ceil(np.log10(hi))) + 1) if lo <= 10.0 ** k <= hi]
+    if len(marcas) > 4:
+        marcas = marcas[::2]
+    ax.xaxis.set_major_locator(FixedLocator(marcas))
     ax.xaxis.set_major_formatter(FuncFormatter(numero))
     ax.xaxis.set_minor_locator(NullLocator())
 
@@ -578,7 +634,7 @@ def fig_mapa_indices(comp, orden, out):
         for _, r in g.iterrows():
             if r["resultado"] in ("Mejora", "Empeora"):
                 i, j = filas.index(r["comparacion"]), qs.index(r["consulta"])
-                ax.text(j, i, numero(round(r["razon"], 1)), ha="center", va="center", fontsize=7, color="white" if abs(np.log2(r["razon"])) > 1 else TINTA)
+                ax.text(j, i, numero(round(r["razon"], 1 if r["razon"] >= 0.1 else 2)), ha="center", va="center", fontsize=7, color="white" if abs(np.log2(r["razon"])) > 1 else TINTA)
         ax.set_yticks(range(len(filas)))
         ax.set_yticklabels(filas)
         ax.set_xticks(range(len(qs)))

@@ -214,6 +214,7 @@ También corre solo al final de la prueba de escala (fase `comparar`). Deja `res
 |---|---|
 | `Analisis_paper.xlsx` | Por consulta: media, DE, DE relativa, diferencia %, Wilcoxon pareado por corrida y p ajustado (Holm). Conteo de consultas que mejoran, no cambian o empeoran; tendencia entre cargas (desde qué carga conviene cada índice o si estorba); espacio; correlaciones; normalidad y atípicos; y las figuras |
 | `figuras\` | Las figuras en PNG (300 ppp) y PDF |
+| `figuras_en\` | Las mismas figuras con los textos en inglés, para el paper |
 | `datos\mediciones.csv` | Una fila por consulta y corrida |
 | `pares.csv` | Línea base y estrategia lado a lado, por iteración |
 | `analisis_paper.ipynb` | El mismo análisis como notebook para Colab: subir los CSV de `datos\` y ejecutar todo |
